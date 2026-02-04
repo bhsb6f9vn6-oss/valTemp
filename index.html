@@ -19,8 +19,14 @@
             color: #5d001e;
             min-height: 100vh;
             overflow-x: hidden;
-            padding: 20px;
             transition: background 1s ease;
+        }
+        
+        /* Mobile-first responsive container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
         }
         
         .page {
@@ -28,6 +34,7 @@
             opacity: 0;
             transform: translateY(20px);
             transition: opacity 0.8s ease, transform 0.8s ease;
+            padding: 10px;
         }
         
         .page.active {
@@ -36,13 +43,7 @@
             transform: translateY(0);
         }
         
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        /* Password Screen */
+        /* Password/Sign-in Screen */
         .password-screen {
             position: fixed;
             top: 0;
@@ -59,8 +60,8 @@
         }
         
         .password-container {
-            background-color: rgba(255, 255, 255, 0.95);
-            padding: 40px;
+            background-color: rgba(255, 255, 255, 0.98);
+            padding: 30px;
             border-radius: 20px;
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
             max-width: 500px;
@@ -70,19 +71,19 @@
         
         .password-title {
             font-family: 'Dancing Script', cursive;
-            font-size: 3rem;
+            font-size: 2.5rem;
             color: #9a1750;
             margin-bottom: 10px;
         }
         
         .password-subtitle {
-            font-size: 1.2rem;
+            font-size: 1rem;
             color: #e3afbc;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
         
         .password-form {
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
         
         .password-input-group {
@@ -95,11 +96,12 @@
             margin-bottom: 8px;
             font-weight: 600;
             color: #9a1750;
+            font-size: 0.9rem;
         }
         
         .password-input {
             width: 100%;
-            padding: 15px;
+            padding: 12px;
             border-radius: 10px;
             border: 2px solid #e3afbc;
             font-family: 'Poppins', sans-serif;
@@ -118,7 +120,7 @@
             border: none;
             padding: 15px 30px;
             border-radius: 50px;
-            font-size: 1.2rem;
+            font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
@@ -139,12 +141,137 @@
         }
         
         .password-instructions {
-            margin-top: 30px;
-            padding: 20px;
+            margin-top: 25px;
+            padding: 15px;
             background-color: #f9f0f3;
             border-radius: 10px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: #666;
+        }
+        
+        /* Sign Out Button */
+        .signout-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #9a1750;
+            border: 2px solid #9a1750;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1001;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        .signout-btn:hover {
+            background-color: #9a1750;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Mobile hamburger menu */
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #9a1750;
+            border: 2px solid #9a1750;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1002;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-menu-btn:hover {
+            background-color: #9a1750;
+            color: white;
+        }
+        
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1003;
+        }
+        
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 250px;
+            height: 100%;
+            background-color: white;
+            z-index: 1004;
+            transition: left 0.3s ease;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .mobile-nav.active {
+            left: 0;
+        }
+        
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .mobile-nav-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #9a1750;
+        }
+        
+        .close-menu-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #9a1750;
+            cursor: pointer;
+        }
+        
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .mobile-nav-btn {
+            background-color: #f9f0f3;
+            color: #9a1750;
+            border: 2px solid #e3afbc;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        
+        .mobile-nav-btn:hover,
+        .mobile-nav-btn.active {
+            background-color: #9a1750;
+            color: white;
+            border-color: #9a1750;
         }
         
         /* Navigation */
@@ -153,19 +280,19 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 0;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             flex-wrap: wrap;
             display: none;
         }
         
         .nav-links {
             display: flex;
-            gap: 30px;
+            gap: 20px;
         }
         
         .nav-btn {
             background-color: rgba(255, 255, 255, 0.9);
-            padding: 12px 25px;
+            padding: 10px 20px;
             border-radius: 50px;
             font-weight: 600;
             color: #9a1750;
@@ -173,6 +300,8 @@
             transition: all 0.3s;
             border: 2px solid transparent;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+            white-space: nowrap;
         }
         
         .nav-btn:hover {
@@ -188,47 +317,104 @@
             border-color: white;
         }
         
+        /* Home button specific styling */
+        .home-btn {
+            background-color: #ffd700;
+            color: #9a1750;
+            font-weight: bold;
+        }
+        
+        .home-btn:hover {
+            background-color: #ffc107;
+            color: #5d001e;
+        }
+        
         /* Role-based navigation */
         .sender-nav, .recipient-nav {
             display: none;
         }
         
+        /* Proposal Acceptance Status Pane */
+        .acceptance-status-pane {
+            position: fixed;
+            top: 70px;
+            right: 15px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+            animation: slideInRight 0.5s ease;
+            max-width: 250px;
+            border: 3px solid white;
+        }
+        
+        .acceptance-status-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .acceptance-icon {
+            font-size: 1.5rem;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .acceptance-text {
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
         /* Homepage Styles */
         .welcome-section {
             text-align: center;
-            padding: 50px 20px;
-            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px 15px;
+            background-color: rgba(255, 255, 255, 0.95);
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
         }
         
         .welcome-title {
             font-family: 'Dancing Script', cursive;
-            font-size: 4.5rem;
+            font-size: 2.5rem;
             color: #9a1750;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+            line-height: 1.2;
         }
         
         .welcome-subtitle {
-            font-size: 1.5rem;
+            font-size: 1.1rem;
             color: #e3afbc;
             font-weight: 300;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
         }
         
         .welcome-text {
-            font-size: 1.2rem;
-            line-height: 1.8;
+            font-size: 1rem;
+            line-height: 1.6;
             max-width: 800px;
-            margin: 0 auto 40px;
+            margin: 0 auto 30px;
             color: #5d001e;
         }
         
         .start-btn {
-            padding: 18px 50px;
-            font-size: 1.5rem;
+            padding: 15px 40px;
+            font-size: 1.3rem;
             font-family: 'Dancing Script', cursive;
             font-weight: bold;
             background-color: #ee4b6a;
@@ -239,6 +425,8 @@
             transition: all 0.3s;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
             margin-top: 20px;
+            width: 100%;
+            max-width: 300px;
         }
         
         .start-btn:hover {
@@ -250,15 +438,16 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 30px;
-            margin-top: 50px;
+            gap: 20px;
+            margin-top: 40px;
         }
         
         .feature-card {
-            background-color: rgba(255, 255, 255, 0.9);
+            background-color: rgba(255, 255, 255, 0.95);
             border-radius: 15px;
-            padding: 30px;
-            width: 250px;
+            padding: 25px;
+            width: 100%;
+            max-width: 300px;
             text-align: center;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s;
@@ -269,13 +458,13 @@
         }
         
         .feature-icon {
-            font-size: 3rem;
+            font-size: 2.5rem;
             color: #ee4b6a;
             margin-bottom: 15px;
         }
         
         .feature-title {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             color: #9a1750;
             margin-bottom: 10px;
             font-family: 'Dancing Script', cursive;
@@ -283,44 +472,41 @@
         
         /* Gift Pages */
         .gift-section {
-            background-color: rgba(255, 255, 255, 0.9);
+            background-color: rgba(255, 255, 255, 0.95);
             border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            margin-bottom: 40px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
         }
         
         .gift-container {
             display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
-            align-items: flex-start;
-            justify-content: center;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
         }
         
         .gift-box-area {
-            flex: 1;
-            min-width: 300px;
+            width: 100%;
             max-width: 500px;
             text-align: center;
         }
         
         .gift-form-area {
-            flex: 1;
-            min-width: 300px;
+            width: 100%;
             max-width: 500px;
         }
         
         .gift-box {
-            width: 250px;
-            height: 250px;
+            width: 200px;
+            height: 200px;
             background: linear-gradient(45deg, #9a1750, #ee4b6a);
-            margin: 0 auto 30px;
+            margin: 0 auto 20px;
             border-radius: 15px;
             position: relative;
             cursor: pointer;
             transition: transform 0.5s;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
             overflow: hidden;
         }
         
@@ -330,7 +516,7 @@
         
         .gift-lid {
             width: 100%;
-            height: 40px;
+            height: 30px;
             background: linear-gradient(45deg, #ee4b6a, #ffafbd);
             position: absolute;
             top: 0;
@@ -339,17 +525,17 @@
         
         .gift-bow {
             width: 100%;
-            height: 60px;
+            height: 50px;
             position: absolute;
-            top: 20px;
+            top: 15px;
             display: flex;
             justify-content: center;
             align-items: center;
         }
         
         .bow-center {
-            width: 50px;
-            height: 50px;
+            width: 40px;
+            height: 40px;
             background: #ffd700;
             border-radius: 50%;
             position: relative;
@@ -357,8 +543,8 @@
         }
         
         .bow-loop {
-            width: 80px;
-            height: 40px;
+            width: 60px;
+            height: 30px;
             background: #ffd700;
             border-radius: 50%;
             position: absolute;
@@ -366,19 +552,19 @@
         }
         
         .bow-loop.left {
-            left: 20px;
+            left: 15px;
             transform: rotate(-30deg);
         }
         
         .bow-loop.right {
-            right: 20px;
+            right: 15px;
             transform: rotate(30deg);
         }
         
         .gift-content {
-            padding: 60px 20px 20px;
+            padding: 50px 15px 15px;
             color: white;
-            font-size: 1.2rem;
+            font-size: 1rem;
             height: 100%;
             display: flex;
             flex-direction: column;
@@ -388,32 +574,32 @@
         
         .gift-message {
             font-family: 'Dancing Script', cursive;
-            font-size: 2rem;
+            font-size: 1.8rem;
             margin-bottom: 10px;
         }
         
         .gift-surprise {
-            font-size: 1rem;
+            font-size: 0.9rem;
             opacity: 0.9;
         }
         
         .gift-form {
-            background-color: rgba(255, 255, 255, 0.7);
-            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 25px;
             border-radius: 15px;
             border: 2px dashed #ee4b6a;
         }
         
         .gift-view-only {
-            background-color: rgba(255, 255, 255, 0.7);
-            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 25px;
             border-radius: 15px;
             border: 2px solid #ee4b6a;
             text-align: center;
         }
         
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         
         .form-label {
@@ -421,15 +607,16 @@
             margin-bottom: 8px;
             font-weight: 600;
             color: #9a1750;
+            font-size: 0.9rem;
         }
         
         .form-input, .form-textarea {
             width: 100%;
-            padding: 15px;
+            padding: 12px;
             border-radius: 10px;
             border: 2px solid #e3afbc;
             font-family: 'Poppins', sans-serif;
-            font-size: 1rem;
+            font-size: 0.95rem;
             transition: border 0.3s;
         }
         
@@ -439,7 +626,7 @@
         }
         
         .form-textarea {
-            min-height: 150px;
+            min-height: 120px;
             resize: vertical;
         }
         
@@ -447,13 +634,14 @@
             background-color: #ee4b6a;
             color: white;
             border: none;
-            padding: 15px 30px;
+            padding: 12px 25px;
             border-radius: 50px;
-            font-size: 1.2rem;
+            font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
             width: 100%;
+            margin-top: 10px;
         }
         
         .submit-btn:hover {
@@ -469,39 +657,92 @@
         
         .gift-saved-message {
             background-color: #e8f5e9;
-            padding: 20px;
+            padding: 15px;
             border-radius: 10px;
-            margin-top: 20px;
+            margin-top: 15px;
             color: #2e7d32;
             text-align: center;
+            font-size: 0.9rem;
         }
         
         .gift-status {
             background-color: #f0f7ff;
-            padding: 20px;
+            padding: 15px;
             border-radius: 10px;
-            margin-top: 20px;
+            margin-top: 15px;
             color: #1976d2;
             text-align: center;
+            font-size: 0.9rem;
         }
         
-        /* Proposal Page Styles - Recipient Only */
+        /* Photo Upload Section */
+        .photo-section {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .photo-upload-section {
+            margin-top: 30px;
+        }
+        
+        .photo-upload-area {
+            border: 3px dashed #ee4b6a;
+            border-radius: 15px;
+            padding: 30px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .photo-upload-area:hover {
+            background-color: rgba(238, 75, 106, 0.05);
+            transform: scale(1.01);
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: #ee4b6a;
+            margin-bottom: 15px;
+        }
+        
+        #photoDisplay, #senderPhotoDisplay, #recipientPhotoDisplay {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .photo-item {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Proposal Page Styles */
         header {
             text-align: center;
-            padding: 30px 0;
+            padding: 20px 0;
             animation: fadeIn 2s ease;
         }
         
         h1 {
             font-family: 'Dancing Script', cursive;
-            font-size: 4.5rem;
+            font-size: 2.5rem;
             color: #9a1750;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
             margin-bottom: 10px;
+            line-height: 1.2;
         }
         
         .tagline {
-            font-size: 1.3rem;
+            font-size: 1rem;
             color: #e3afbc;
             font-weight: 300;
         }
@@ -514,85 +755,38 @@
         
         .main-content {
             display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
-            margin: 40px 0;
-            justify-content: center;
-        }
-        
-        .photo-section, .proposal-section {
-            background-color: rgba(255, 255, 255, 0.9);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            flex: 1;
-            min-width: 300px;
-            max-width: 500px;
+            flex-direction: column;
+            gap: 30px;
+            margin: 30px 0;
         }
         
         .section-title {
             font-family: 'Dancing Script', cursive;
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: #9a1750;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        
-        .photo-upload-area {
-            border: 3px dashed #ee4b6a;
-            border-radius: 15px;
-            padding: 40px 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s;
-            margin-bottom: 20px;
-        }
-        
-        .photo-upload-area:hover {
-            background-color: rgba(238, 75, 106, 0.05);
-            transform: scale(1.02);
-        }
-        
-        .upload-icon {
-            font-size: 4rem;
-            color: #ee4b6a;
             margin-bottom: 15px;
-        }
-        
-        #photoDisplay {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            justify-content: center;
-            margin-top: 20px;
-        }
-        
-        .photo-item {
-            width: 120px;
-            height: 120px;
-            border-radius: 10px;
-            object-fit: cover;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
         }
         
         .proposal-text {
-            font-size: 1.2rem;
-            line-height: 1.8;
+            font-size: 1rem;
+            line-height: 1.6;
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             padding: 0 10px;
         }
         
         .proposal-buttons {
             display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-top: 40px;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
         }
         
         .proposal-btn {
-            padding: 18px 40px;
-            font-size: 1.5rem;
+            padding: 15px 30px;
+            font-size: 1.3rem;
             font-family: 'Dancing Script', cursive;
             font-weight: bold;
             border: none;
@@ -600,6 +794,8 @@
             cursor: pointer;
             transition: all 0.3s;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 300px;
         }
         
         #yesBtn {
@@ -609,7 +805,7 @@
         
         #yesBtn:hover {
             background-color: #45a049;
-            transform: scale(1.1);
+            transform: scale(1.05);
         }
         
         #noBtn {
@@ -620,9 +816,9 @@
         
         .response-section {
             text-align: center;
-            margin-top: 40px;
-            padding: 30px;
-            background-color: rgba(255, 255, 255, 0.9);
+            margin-top: 30px;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.95);
             border-radius: 20px;
             display: none;
             animation: fadeIn 1.5s ease;
@@ -630,21 +826,21 @@
         
         .response-title {
             font-family: 'Dancing Script', cursive;
-            font-size: 3.5rem;
+            font-size: 2.5rem;
             color: #9a1750;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         
         .response-message {
-            font-size: 1.5rem;
-            line-height: 1.8;
-            margin-bottom: 30px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
         }
         
         .celebration {
-            font-size: 4rem;
+            font-size: 3rem;
             color: #ee4b6a;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         
         .hearts-container {
@@ -660,59 +856,55 @@
         .heart-particle {
             position: absolute;
             color: #ee4b6a;
-            font-size: 20px;
+            font-size: 16px;
             opacity: 0;
             animation: floatUp 5s linear infinite;
         }
         
         /* Sender Dashboard Styles */
         .dashboard-section {
-            background-color: rgba(255, 255, 255, 0.9);
+            background-color: rgba(255, 255, 255, 0.95);
             border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            margin-bottom: 40px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
         }
         
         .dashboard-container {
             display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
-            align-items: flex-start;
-            justify-content: center;
+            flex-direction: column;
+            gap: 30px;
         }
         
         .dashboard-card {
-            background-color: rgba(255, 255, 255, 0.7);
-            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 25px;
             border-radius: 15px;
             border: 2px solid #ee4b6a;
-            flex: 1;
-            min-width: 300px;
-            max-width: 500px;
         }
         
         .dashboard-title {
             font-family: 'Dancing Script', cursive;
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: #9a1750;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             text-align: center;
         }
         
         .dashboard-message {
-            font-size: 1.1rem;
+            font-size: 1rem;
             line-height: 1.6;
             color: #5d001e;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         
         footer {
             text-align: center;
-            margin-top: 40px;
+            margin-top: 30px;
             color: #fff;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             opacity: 0.8;
+            padding-bottom: 20px;
         }
         
         @keyframes fadeIn {
@@ -749,45 +941,11 @@
             100% { transform: scale(1) rotate(0deg); }
         }
         
-        @media (max-width: 768px) {
-            .welcome-title, h1 {
-                font-size: 3rem;
-            }
-            
-            .password-title {
-                font-size: 2.5rem;
-            }
-            
-            .nav-container {
-                flex-direction: column;
-                gap: 15px;
-            }
-            
-            .nav-links {
-                width: 100%;
-                justify-content: center;
-            }
-            
-            .gift-container, .dashboard-container {
-                flex-direction: column;
-            }
-            
-            .proposal-buttons {
-                flex-direction: column;
-                align-items: center;
-                gap: 20px;
-            }
-            
-            .proposal-btn {
-                width: 80%;
-            }
-        }
-        
         /* Confetti animation */
         .confetti {
             position: fixed;
-            width: 15px;
-            height: 15px;
+            width: 12px;
+            height: 12px;
             background-color: #f00;
             opacity: 0;
             z-index: 1000;
@@ -812,7 +970,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
+            background-color: rgba(0, 0, 0, 0.85);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -820,6 +978,7 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.5s;
+            padding: 20px;
         }
         
         .gift-reveal.active {
@@ -829,12 +988,12 @@
         
         .reveal-content {
             background: white;
-            padding: 40px;
+            padding: 25px;
             border-radius: 20px;
             max-width: 500px;
-            width: 90%;
+            width: 100%;
             text-align: center;
-            transform: scale(0.8);
+            transform: scale(0.9);
             transition: transform 0.5s;
             position: relative;
         }
@@ -845,36 +1004,208 @@
         
         .close-reveal {
             position: absolute;
-            top: 15px;
-            right: 15px;
+            top: 10px;
+            right: 10px;
             background: none;
             border: none;
             font-size: 1.5rem;
             color: #9a1750;
             cursor: pointer;
+            padding: 5px;
         }
         
         .reveal-title {
             font-family: 'Dancing Script', cursive;
-            font-size: 3rem;
+            font-size: 2.5rem;
+            color: #9a1750;
+            margin-bottom: 15px;
+        }
+        
+        .reveal-message {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f0f3;
+            border-radius: 10px;
+        }
+        
+        /* Media Queries for larger screens */
+        @media (min-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .page {
+                padding: 20px;
+            }
+            
+            .welcome-title, h1 {
+                font-size: 3.5rem;
+            }
+            
+            .password-title {
+                font-size: 3rem;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .nav-container {
+                display: flex;
+            }
+            
+            .gift-container {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            
+            .main-content {
+                flex-direction: row;
+            }
+            
+            .dashboard-container {
+                flex-direction: row;
+            }
+            
+            .proposal-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .proposal-btn {
+                width: auto;
+            }
+            
+            .start-btn {
+                width: auto;
+            }
+            
+            .features {
+                gap: 30px;
+            }
+            
+            .feature-card {
+                width: 250px;
+            }
+            
+            .gift-box {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .acceptance-status-pane {
+                top: 20px;
+                right: 20px;
+                max-width: 300px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .welcome-title, h1 {
+                font-size: 4.5rem;
+            }
+            
+            .gift-container, .dashboard-container, .main-content {
+                gap: 40px;
+            }
+            
+            .gift-section, .dashboard-section, .photo-section {
+                padding: 40px;
+            }
+            
+            .welcome-section {
+                padding: 50px;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .signout-btn {
+                top: 15px;
+                right: 60px;
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-container {
+                display: none;
+            }
+            
+            .acceptance-status-pane {
+                top: 70px;
+                right: 15px;
+                max-width: 220px;
+                padding: 10px 15px;
+            }
+            
+            .photo-item {
+                width: 80px;
+                height: 80px;
+            }
+        }
+        
+        /* Exchange Gallery Section */
+        .exchange-gallery {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .exchange-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
             color: #9a1750;
             margin-bottom: 20px;
         }
         
-        .reveal-message {
-            font-size: 1.2rem;
-            line-height: 1.6;
-            margin-bottom: 20px;
-            padding: 20px;
-            background-color: #f9f0f3;
-            border-radius: 10px;
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .gallery-note {
+            font-style: italic;
+            color: #666;
+            margin-top: 15px;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
     <div class="hearts-container" id="heartsContainer"></div>
     
-    <!-- Password Screen -->
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i> Menu
+    </button>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <div class="mobile-nav-title">My Valentine <span class="heart">♥</span></div>
+            <button class="close-menu-btn" id="closeMenuBtn">&times;</button>
+        </div>
+        <div class="mobile-nav-links" id="mobileNavLinks">
+            <!-- Mobile navigation links will be added dynamically -->
+        </div>
+    </div>
+    
+    <!-- Sign Out Button -->
+    <button class="signout-btn" id="signoutBtn" style="display: none;">
+        <i class="fas fa-sign-out-alt"></i> Sign Out
+    </button>
+    
+    <!-- Password/Sign-in Screen -->
     <div class="password-screen" id="passwordScreen">
         <div class="password-container">
             <h1 class="password-title">Welcome <span class="heart">♥</span></h1>
@@ -917,6 +1248,19 @@
         </div>
     </div>
     
+    <!-- Proposal Acceptance Status Pane (Recipient Only) -->
+    <div class="acceptance-status-pane" id="acceptanceStatusPane">
+        <div class="acceptance-status-content">
+            <div class="acceptance-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="acceptance-text">
+                <strong>You've accepted the proposal!</strong><br>
+                Your Valentine is overjoyed!
+            </div>
+        </div>
+    </div>
+    
     <!-- Navigation -->
     <div class="container">
         <div class="nav-container">
@@ -926,16 +1270,22 @@
             
             <!-- Sender Navigation -->
             <div class="nav-links sender-nav">
-                <button class="nav-btn" data-page="home">Home</button>
+                <button class="nav-btn home-btn" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </button>
                 <button class="nav-btn" data-page="sender-gift">Create Gift</button>
-                <button class="nav-btn" data-page="sender-view">View Recipient's Gift</button>
+                <button class="nav-btn" data-page="sender-view">View Exchange</button>
+                <button class="nav-btn" data-page="sender-photos">Our Photos</button>
             </div>
             
             <!-- Recipient Navigation -->
             <div class="nav-links recipient-nav">
-                <button class="nav-btn" data-page="home">Home</button>
+                <button class="nav-btn home-btn" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </button>
                 <button class="nav-btn" data-page="recipient-gift">Your Gift</button>
                 <button class="nav-btn" data-page="proposal">Proposal</button>
+                <button class="nav-btn" data-page="recipient-photos">Our Photos</button>
             </div>
         </div>
     </div>
@@ -950,8 +1300,8 @@
                 <div id="senderWelcome" style="display: none;">
                     <div class="welcome-text">
                         <p>Hello Sender,</p>
-                        <p>You've created this special website to surprise your Valentine! Here you can create a personalized gift and see what your Valentine wants as a gift.</p>
-                        <p>Use the navigation to create a gift for your Valentine, or view what gift your Valentine has requested.</p>
+                        <p>You've created this special website to surprise your Valentine! Here you can create a personalized gift, view what your Valentine wants, and share photos together.</p>
+                        <p>Use the navigation to create a gift for your Valentine, view the gift exchange, or add photos to your shared gallery.</p>
                         <p>Make this Valentine's Day unforgettable!</p>
                     </div>
                 </div>
@@ -974,9 +1324,9 @@
                     <div class="feature-icon">
                         <i class="fas fa-gift"></i>
                     </div>
-                    <h3 class="feature-title">Special Gifts</h3>
+                    <h3 class="feature-title">Gift Exchange</h3>
                     <p id="senderFeature1">Create a gift for your Valentine and see what they want</p>
-                    <p id="recipientFeature1" style="display: none;">Open your personalized Valentine's gift with a surprise message</p>
+                    <p id="recipientFeature1" style="display: none;">Open your personalized Valentine's gift and share what you'd like</p>
                 </div>
                 
                 <div class="feature-card">
@@ -992,8 +1342,9 @@
                     <div class="feature-icon">
                         <i class="fas fa-images"></i>
                     </div>
-                    <h3 class="feature-title">Our Memories</h3>
-                    <p>Upload and view our favorite pictures together in a beautiful gallery.</p>
+                    <h3 class="feature-title">Photo Gallery</h3>
+                    <p id="senderFeature3">Both of you can add photos to your shared gallery</p>
+                    <p id="recipientFeature3" style="display: none;">Upload and view your favorite pictures together in a beautiful gallery</p>
                 </div>
             </div>
         </div>
@@ -1051,11 +1402,11 @@
         </div>
     </div>
     
-    <!-- Sender View Recipient's Gift Page -->
+    <!-- Sender View Gift Exchange Page -->
     <div class="page" id="senderViewPage">
         <div class="container">
             <div class="dashboard-section">
-                <h2 class="section-title">Your Valentine's Gift Request <span class="heart">♥</span></h2>
+                <h2 class="section-title">Gift Exchange <span class="heart">♥</span></h2>
                 
                 <div class="dashboard-container">
                     <div class="dashboard-card">
@@ -1066,12 +1417,12 @@
                         </div>
                         
                         <div class="gift-status">
-                            <p><i class="fas fa-info-circle"></i> This is the gift your Valentine would like to receive.</p>
+                            <p><i class="fas fa-heart"></i> This is what your Valentine would like to receive from you.</p>
                         </div>
                     </div>
                     
                     <div class="dashboard-card">
-                        <h3 class="dashboard-title">Your Created Gift</h3>
+                        <h3 class="dashboard-title">Your Gift for Valentine</h3>
                         <div id="senderCreatedGift" class="dashboard-message">
                             <p>You haven't created a gift for your Valentine yet.</p>
                             <p style="font-style: italic; color: #666; margin-top: 10px;">Create a gift on the "Create Gift" page.</p>
@@ -1084,6 +1435,54 @@
                         </div>
                     </div>
                 </div>
+                
+                <!-- Gift Exchange Status -->
+                <div style="margin-top: 40px; text-align: center;">
+                    <div style="background-color: rgba(255, 255, 255, 0.7); padding: 20px; border-radius: 15px;">
+                        <h3 style="color: #9a1750; margin-bottom: 15px;">Gift Exchange Status</h3>
+                        <div id="exchangeStatus">
+                            <p>Both gifts haven't been set up yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sender Photos Page -->
+    <div class="page" id="senderPhotosPage">
+        <div class="container">
+            <div class="photo-section">
+                <h2 class="section-title">Our Shared Photo Gallery <span class="heart">♥</span></h2>
+                
+                <div class="photo-upload-section">
+                    <h3 style="color: #9a1750; margin-bottom: 20px; text-align: center;">Add Photos to Our Gallery</h3>
+                    
+                    <div class="photo-upload-area" id="senderUploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-camera-retro"></i>
+                        </div>
+                        <p>Click here or drag and drop to add photos</p>
+                        <p><small>You can add multiple pictures</small></p>
+                        <input type="file" id="senderPhotoInput" accept="image/*" multiple style="display: none;">
+                    </div>
+                    
+                    <div id="senderPhotoDisplay" class="gallery-grid"></div>
+                    
+                    <div class="gallery-note">
+                        <p><i class="fas fa-info-circle"></i> These photos are visible to both you and your Valentine in the shared gallery.</p>
+                    </div>
+                </div>
+                
+                <!-- View Recipient's Photos -->
+                <div style="margin-top: 40px;">
+                    <div style="background-color: rgba(255, 255, 255, 0.7); padding: 20px; border-radius: 15px;">
+                        <h3 style="color: #9a1750; margin-bottom: 15px; text-align: center;">Photos Added by Your Valentine</h3>
+                        <div id="senderViewRecipientPhotos" class="gallery-grid">
+                            <p>Your Valentine hasn't added any photos yet.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -1092,7 +1491,7 @@
     <div class="page" id="recipientGiftPage">
         <div class="container">
             <div class="gift-section">
-                <h2 class="section-title">Your Valentine's Gift <span class="heart">♥</span></h2>
+                <h2 class="section-title">Gift Exchange <span class="heart">♥</span></h2>
                 
                 <div class="gift-container">
                     <div class="gift-box-area">
@@ -1137,6 +1536,54 @@
                         </div>
                     </div>
                 </div>
+                
+                <!-- Gift Exchange Summary for Recipient -->
+                <div style="margin-top: 40px;">
+                    <div style="background-color: rgba(255, 255, 255, 0.7); padding: 20px; border-radius: 15px; text-align: center;">
+                        <h3 style="color: #9a1750; margin-bottom: 15px;">Gift Exchange Summary</h3>
+                        <div id="recipientExchangeInfo">
+                            <p>You can see what gift your Valentine has prepared for you, and let them know what you'd like too!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recipient Photos Page -->
+    <div class="page" id="recipientPhotosPage">
+        <div class="container">
+            <div class="photo-section">
+                <h2 class="section-title">Our Shared Photo Gallery <span class="heart">♥</span></h2>
+                
+                <div class="photo-upload-section">
+                    <h3 style="color: #9a1750; margin-bottom: 20px; text-align: center;">Add Photos to Our Gallery</h3>
+                    
+                    <div class="photo-upload-area" id="recipientUploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-camera-retro"></i>
+                        </div>
+                        <p>Click here or drag and drop to add photos</p>
+                        <p><small>You can add multiple pictures</small></p>
+                        <input type="file" id="recipientPhotoInput" accept="image/*" multiple style="display: none;">
+                    </div>
+                    
+                    <div id="recipientPhotoDisplay" class="gallery-grid"></div>
+                    
+                    <div class="gallery-note">
+                        <p><i class="fas fa-info-circle"></i> These photos are visible to both you and your Valentine in the shared gallery.</p>
+                    </div>
+                </div>
+                
+                <!-- View Sender's Photos -->
+                <div style="margin-top: 40px;">
+                    <div style="background-color: rgba(255, 255, 255, 0.7); padding: 20px; border-radius: 15px;">
+                        <h3 style="color: #9a1750; margin-bottom: 15px; text-align: center;">Photos Added by Your Valentine</h3>
+                        <div id="recipientViewSenderPhotos" class="gallery-grid">
+                            <p>Your Valentine hasn't added any photos yet.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -1152,13 +1599,13 @@
             <div class="main-content">
                 <div class="photo-section">
                     <h2 class="section-title">Our Memories</h2>
-                    <div class="photo-upload-area" id="uploadArea">
+                    <div class="photo-upload-area" id="proposalUploadArea">
                         <div class="upload-icon">
                             <i class="fas fa-camera-retro"></i>
                         </div>
                         <p>Click here or drag and drop to add your favorite photos</p>
                         <p><small>You can add multiple pictures</small></p>
-                        <input type="file" id="photoInput" accept="image/*" multiple style="display: none;">
+                        <input type="file" id="proposalPhotoInput" accept="image/*" multiple style="display: none;">
                     </div>
                     <div id="photoDisplay"></div>
                 </div>
@@ -1203,12 +1650,22 @@
         const passwordInput = document.getElementById('password');
         const passwordError = document.getElementById('passwordError');
         const skipPasswordBtn = document.getElementById('skipPassword');
+        const signoutBtn = document.getElementById('signoutBtn');
+        
+        // Mobile menu elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+        const mobileNav = document.getElementById('mobileNav');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileNavLinks = document.getElementById('mobileNavLinks');
         
         // Pages
         const homePage = document.getElementById('homePage');
         const senderGiftPage = document.getElementById('senderGiftPage');
         const senderViewPage = document.getElementById('senderViewPage');
+        const senderPhotosPage = document.getElementById('senderPhotosPage');
         const recipientGiftPage = document.getElementById('recipientGiftPage');
+        const recipientPhotosPage = document.getElementById('recipientPhotosPage');
         const proposalPage = document.getElementById('proposalPage');
         const pages = document.querySelectorAll('.page');
         
@@ -1223,8 +1680,10 @@
         const recipientWelcome = document.getElementById('recipientWelcome');
         const senderFeature1 = document.getElementById('senderFeature1');
         const senderFeature2 = document.getElementById('senderFeature2');
+        const senderFeature3 = document.getElementById('senderFeature3');
         const recipientFeature1 = document.getElementById('recipientFeature1');
         const recipientFeature2 = document.getElementById('recipientFeature2');
+        const recipientFeature3 = document.getElementById('recipientFeature3');
         
         // Gift elements
         const senderGiftBox = document.getElementById('senderGiftBox');
@@ -1248,20 +1707,38 @@
         // View elements
         const recipientGiftRequest = document.getElementById('recipientGiftRequest');
         const senderCreatedGift = document.getElementById('senderCreatedGift');
+        const exchangeStatus = document.getElementById('exchangeStatus');
+        const recipientExchangeInfo = document.getElementById('recipientExchangeInfo');
+        
+        // Photo elements
+        const senderUploadArea = document.getElementById('senderUploadArea');
+        const senderPhotoInput = document.getElementById('senderPhotoInput');
+        const senderPhotoDisplay = document.getElementById('senderPhotoDisplay');
+        const senderViewRecipientPhotos = document.getElementById('senderViewRecipientPhotos');
+        
+        const recipientUploadArea = document.getElementById('recipientUploadArea');
+        const recipientPhotoInput = document.getElementById('recipientPhotoInput');
+        const recipientPhotoDisplay = document.getElementById('recipientPhotoDisplay');
+        const recipientViewSenderPhotos = document.getElementById('recipientViewSenderPhotos');
+        
+        const proposalUploadArea = document.getElementById('proposalUploadArea');
+        const proposalPhotoInput = document.getElementById('proposalPhotoInput');
+        const photoDisplay = document.getElementById('photoDisplay');
         
         // Proposal elements
-        const uploadArea = document.getElementById('uploadArea');
-        const photoInput = document.getElementById('photoInput');
-        const photoDisplay = document.getElementById('photoDisplay');
         const yesBtn = document.getElementById('yesBtn');
         const noBtn = document.getElementById('noBtn');
         const responseSection = document.getElementById('responseSection');
         const responseMessage = document.getElementById('responseMessage');
         const heartsContainer = document.getElementById('heartsContainer');
         
+        // Acceptance status pane
+        const acceptanceStatusPane = document.getElementById('acceptanceStatusPane');
+        
         // State variables
         let currentRole = null; // 'sender' or 'recipient'
         let isAuthenticated = false;
+        let proposalAccepted = false;
         
         // Default password
         let senderPassword = localStorage.getItem('valentineSenderPassword') || "love123";
@@ -1276,6 +1753,11 @@
             title: "",
             message: ""
         };
+
+        // Photo data - separate for sender and recipient
+        let senderPhotos = [];
+        let recipientPhotos = [];
+        let proposalPhotos = [];
 
         // Password Form Submission
         passwordForm.addEventListener('submit', function(e) {
@@ -1311,9 +1793,108 @@
             showApp();
         });
 
+        // Sign out button functionality
+        signoutBtn.addEventListener('click', function() {
+            // Clear session data
+            currentRole = null;
+            isAuthenticated = false;
+            
+            // Hide app elements
+            document.querySelector('.nav-container').style.display = 'none';
+            signoutBtn.style.display = 'none';
+            mobileMenuBtn.style.display = 'none';
+            acceptanceStatusPane.style.display = 'none';
+            
+            // Show password screen
+            passwordScreen.style.display = 'flex';
+            passwordInput.value = '';
+            
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+                page.style.display = 'none';
+            });
+            
+            // Close mobile menu if open
+            mobileNav.classList.remove('active');
+            mobileNavOverlay.style.display = 'none';
+        });
+
+        // Mobile menu functionality
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileNav.classList.add('active');
+            mobileNavOverlay.style.display = 'block';
+            updateMobileNavigation();
+        });
+
+        closeMenuBtn.addEventListener('click', function() {
+            mobileNav.classList.remove('active');
+            mobileNavOverlay.style.display = 'none';
+        });
+
+        mobileNavOverlay.addEventListener('click', function() {
+            mobileNav.classList.remove('active');
+            mobileNavOverlay.style.display = 'none';
+        });
+
+        // Update mobile navigation based on current role
+        function updateMobileNavigation() {
+            mobileNavLinks.innerHTML = '';
+            
+            if (currentRole === 'sender') {
+                const pages = [
+                    { id: 'home', text: 'Home', icon: 'fas fa-home' },
+                    { id: 'sender-gift', text: 'Create Gift', icon: 'fas fa-gift' },
+                    { id: 'sender-view', text: 'View Exchange', icon: 'fas fa-exchange-alt' },
+                    { id: 'sender-photos', text: 'Our Photos', icon: 'fas fa-images' }
+                ];
+                
+                pages.forEach(page => {
+                    const button = document.createElement('button');
+                    button.className = 'mobile-nav-btn';
+                    button.innerHTML = `<i class="${page.icon}"></i> ${page.text}`;
+                    button.setAttribute('data-page', page.id);
+                    button.addEventListener('click', () => {
+                        navigateToPage(page.id);
+                        mobileNav.classList.remove('active');
+                        mobileNavOverlay.style.display = 'none';
+                    });
+                    mobileNavLinks.appendChild(button);
+                });
+            } else {
+                const pages = [
+                    { id: 'home', text: 'Home', icon: 'fas fa-home' },
+                    { id: 'recipient-gift', text: 'Your Gift', icon: 'fas fa-gift' },
+                    { id: 'proposal', text: 'Proposal', icon: 'fas fa-heart' },
+                    { id: 'recipient-photos', text: 'Our Photos', icon: 'fas fa-images' }
+                ];
+                
+                pages.forEach(page => {
+                    const button = document.createElement('button');
+                    button.className = 'mobile-nav-btn';
+                    button.innerHTML = `<i class="${page.icon}"></i> ${page.text}`;
+                    button.setAttribute('data-page', page.id);
+                    button.addEventListener('click', () => {
+                        navigateToPage(page.id);
+                        mobileNav.classList.remove('active');
+                        mobileNavOverlay.style.display = 'none';
+                    });
+                    mobileNavLinks.appendChild(button);
+                });
+            }
+        }
+
         // Show the main application
         function showApp() {
-            // Show navigation
+            // Show sign out button
+            signoutBtn.style.display = 'block';
+            
+            // Show mobile menu button on mobile
+            if (window.innerWidth <= 767) {
+                mobileMenuBtn.style.display = 'block';
+            }
+            
+            // Show desktop navigation
             document.querySelector('.nav-container').style.display = 'flex';
             
             // Show appropriate navigation
@@ -1326,12 +1907,19 @@
                 recipientWelcome.style.display = 'none';
                 senderFeature1.style.display = 'block';
                 senderFeature2.style.display = 'block';
+                senderFeature3.style.display = 'block';
                 recipientFeature1.style.display = 'none';
                 recipientFeature2.style.display = 'none';
+                recipientFeature3.style.display = 'none';
+                
+                // Hide acceptance pane
+                acceptanceStatusPane.style.display = 'none';
                 
                 // Load saved data
-                loadSavedGifts();
+                loadSavedData();
                 updateSenderViews();
+                updateExchangeStatus();
+                updatePhotoViews();
             } else {
                 senderNav.style.display = 'none';
                 recipientNav.style.display = 'flex';
@@ -1341,22 +1929,36 @@
                 recipientWelcome.style.display = 'block';
                 senderFeature1.style.display = 'none';
                 senderFeature2.style.display = 'none';
+                senderFeature3.style.display = 'none';
                 recipientFeature1.style.display = 'block';
                 recipientFeature2.style.display = 'block';
+                recipientFeature3.style.display = 'block';
+                
+                // Check if proposal was accepted and show acceptance pane
+                proposalAccepted = localStorage.getItem('valentineProposalAccepted') === 'true';
+                if (proposalAccepted) {
+                    acceptanceStatusPane.style.display = 'block';
+                }
                 
                 // Load saved data
-                loadSavedGifts();
+                loadSavedData();
                 updateRecipientViews();
+                updateRecipientExchangeInfo();
+                updatePhotoViews();
             }
             
             // Start on homepage
             navigateToPage('home');
         }
 
-        // Load saved gifts from localStorage
-        function loadSavedGifts() {
+        // Load saved data from localStorage
+        function loadSavedData() {
             const savedSenderGift = localStorage.getItem('valentineSenderGift');
             const savedRecipientGift = localStorage.getItem('valentineRecipientGift');
+            const savedProposalAccepted = localStorage.getItem('valentineProposalAccepted');
+            const savedSenderPhotos = localStorage.getItem('valentineSenderPhotos');
+            const savedRecipientPhotos = localStorage.getItem('valentineRecipientPhotos');
+            const savedProposalPhotos = localStorage.getItem('valentineProposalPhotos');
             
             if (savedSenderGift) {
                 senderGift = JSON.parse(savedSenderGift);
@@ -1364,6 +1966,22 @@
             
             if (savedRecipientGift) {
                 recipientGift = JSON.parse(savedRecipientGift);
+            }
+            
+            if (savedProposalAccepted) {
+                proposalAccepted = savedProposalAccepted === 'true';
+            }
+            
+            if (savedSenderPhotos) {
+                senderPhotos = JSON.parse(savedSenderPhotos);
+            }
+            
+            if (savedRecipientPhotos) {
+                recipientPhotos = JSON.parse(savedRecipientPhotos);
+            }
+            
+            if (savedProposalPhotos) {
+                proposalPhotos = JSON.parse(savedProposalPhotos);
             }
         }
 
@@ -1381,6 +1999,11 @@
                     <h4 style="color: #9a1750; margin-bottom: 10px;">${recipientGift.title}</h4>
                     <p>${recipientGift.message}</p>
                 `;
+            } else {
+                recipientGiftRequest.innerHTML = `
+                    <p>Your Valentine hasn't specified a gift preference yet.</p>
+                    <p style="font-style: italic; color: #666; margin-top: 10px;">They can add their gift request on their gift page.</p>
+                `;
             }
             
             // Update sender created gift view
@@ -1388,6 +2011,11 @@
                 senderCreatedGift.innerHTML = `
                     <h4 style="color: #9a1750; margin-bottom: 10px;">${senderGift.title}</h4>
                     <p>${senderGift.message}</p>
+                `;
+            } else {
+                senderCreatedGift.innerHTML = `
+                    <p>You haven't created a gift for your Valentine yet.</p>
+                    <p style="font-style: italic; color: #666; margin-top: 10px;">Create a gift on the "Create Gift" page.</p>
                 `;
             }
         }
@@ -1399,6 +2027,110 @@
                 recipientGiftTitleInput.value = recipientGift.title;
                 recipientGiftMessageInput.value = recipientGift.message;
             }
+        }
+
+        // Update exchange status for sender
+        function updateExchangeStatus() {
+            let statusHTML = '';
+            
+            if (senderGift.title && recipientGift.title) {
+                statusHTML = `
+                    <p style="color: #4CAF50; font-weight: bold;">
+                        <i class="fas fa-check-circle"></i> Gift exchange complete!
+                    </p>
+                    <p>You've created a gift for your Valentine and they've told you what they'd like.</p>
+                `;
+            } else if (senderGift.title) {
+                statusHTML = `
+                    <p><i class="fas fa-info-circle"></i> You've created a gift, but your Valentine hasn't specified what they want yet.</p>
+                `;
+            } else if (recipientGift.title) {
+                statusHTML = `
+                    <p><i class="fas fa-info-circle"></i> Your Valentine has told you what they want, but you haven't created a gift yet.</p>
+                `;
+            } else {
+                statusHTML = `
+                    <p>Both gifts haven't been set up yet.</p>
+                `;
+            }
+            
+            exchangeStatus.innerHTML = statusHTML;
+        }
+
+        // Update recipient exchange info
+        function updateRecipientExchangeInfo() {
+            let infoHTML = '';
+            
+            if (senderGift.title && recipientGift.title) {
+                infoHTML = `
+                    <p style="color: #4CAF50; font-weight: bold;">
+                        <i class="fas fa-exchange-alt"></i> Gift exchange complete!
+                    </p>
+                    <p>Your Valentine has prepared a gift for you, and you've told them what you'd like.</p>
+                `;
+            } else if (senderGift.title) {
+                infoHTML = `
+                    <p><i class="fas fa-gift"></i> Your Valentine has prepared a gift for you!</p>
+                    <p>You can also let them know what you'd like by filling out the form above.</p>
+                `;
+            } else if (recipientGift.title) {
+                infoHTML = `
+                    <p><i class="fas fa-heart"></i> You've told your Valentine what you'd like as a gift.</p>
+                    <p>Your Valentine hasn't created a gift for you yet.</p>
+                `;
+            } else {
+                infoHTML = `
+                    <p>You can see what gift your Valentine has prepared for you, and let them know what you'd like too!</p>
+                `;
+            }
+            
+            recipientExchangeInfo.innerHTML = infoHTML;
+        }
+
+        // Update photo views for both roles
+        function updatePhotoViews() {
+            // Update sender's photo display
+            updatePhotoDisplay(senderPhotoDisplay, senderPhotos);
+            
+            // Update recipient's photo display
+            updatePhotoDisplay(recipientPhotoDisplay, recipientPhotos);
+            
+            // Update proposal photo display
+            updatePhotoDisplay(photoDisplay, proposalPhotos);
+            
+            // Update cross-view photo displays
+            updateCrossViewPhotos();
+        }
+
+        // Update a specific photo display element
+        function updatePhotoDisplay(displayElement, photosArray) {
+            displayElement.innerHTML = '';
+            
+            if (photosArray.length === 0) {
+                displayElement.innerHTML = `
+                    <p style="text-align: center; color: #666; font-style: italic; width: 100%;">
+                        No photos added yet.
+                    </p>
+                `;
+                return;
+            }
+            
+            photosArray.forEach(photo => {
+                const img = document.createElement('img');
+                img.src = photo;
+                img.classList.add('photo-item');
+                img.alt = "Shared memory";
+                displayElement.appendChild(img);
+            });
+        }
+
+        // Update cross-view photos (each user can see the other's photos)
+        function updateCrossViewPhotos() {
+            // Update sender's view of recipient's photos
+            updatePhotoDisplay(senderViewRecipientPhotos, recipientPhotos);
+            
+            // Update recipient's view of sender's photos
+            updatePhotoDisplay(recipientViewSenderPhotos, senderPhotos);
         }
 
         // Navigation between pages
@@ -1429,7 +2161,9 @@
                     case 'home': pageToShow = homePage; break;
                     case 'sender-gift': pageToShow = senderGiftPage; break;
                     case 'sender-view': pageToShow = senderViewPage; break;
+                    case 'sender-photos': pageToShow = senderPhotosPage; break;
                     case 'recipient-gift': pageToShow = recipientGiftPage; break;
+                    case 'recipient-photos': pageToShow = recipientPhotosPage; break;
                     case 'proposal': pageToShow = proposalPage; break;
                 }
                 
@@ -1440,6 +2174,9 @@
                     }, 10);
                 }
             }, 50);
+            
+            // Update mobile navigation active state
+            updateMobileNavigation();
         }
 
         // Start journey button
@@ -1455,13 +2192,13 @@
 
         // Create floating hearts
         function createHearts() {
-            for (let i = 0; i < 50; i++) {
+            for (let i = 0; i < 30; i++) {
                 setTimeout(() => {
                     const heart = document.createElement('div');
                     heart.classList.add('heart-particle');
                     heart.innerHTML = '♥';
                     heart.style.left = Math.random() * 100 + 'vw';
-                    heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                    heart.style.fontSize = Math.random() * 15 + 8 + 'px';
                     heart.style.animationDuration = Math.random() * 3 + 5 + 's';
                     heart.style.animationDelay = Math.random() * 2 + 's';
                     heartsContainer.appendChild(heart);
@@ -1503,6 +2240,7 @@
             
             // Update views
             updateSenderViews();
+            updateExchangeStatus();
             
             // Show success for 3 seconds
             setTimeout(() => {
@@ -1531,6 +2269,10 @@
             
             // Store in localStorage for persistence
             localStorage.setItem('valentineRecipientGift', JSON.stringify(recipientGift));
+            
+            // Update views
+            updateRecipientViews();
+            updateRecipientExchangeInfo();
             
             // Show success for 3 seconds
             setTimeout(() => {
@@ -1594,53 +2336,87 @@
             giftReveal.classList.remove('active');
         });
 
-        // Photo upload functionality (for recipient)
-        uploadArea.addEventListener('click', () => {
-            photoInput.click();
-        });
+        // Photo upload functionality for sender
+        setupPhotoUpload(senderUploadArea, senderPhotoInput, senderPhotos, 'valentineSenderPhotos', senderPhotoDisplay);
+        
+        // Photo upload functionality for recipient
+        setupPhotoUpload(recipientUploadArea, recipientPhotoInput, recipientPhotos, 'valentineRecipientPhotos', recipientPhotoDisplay);
+        
+        // Photo upload functionality for proposal page
+        setupPhotoUpload(proposalUploadArea, proposalPhotoInput, proposalPhotos, 'valentineProposalPhotos', photoDisplay);
 
-        uploadArea.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            uploadArea.style.backgroundColor = 'rgba(238, 75, 106, 0.1)';
-            uploadArea.style.borderColor = '#9a1750';
-        });
+        function setupPhotoUpload(uploadArea, photoInput, photosArray, storageKey, displayElement) {
+            uploadArea.addEventListener('click', () => {
+                photoInput.click();
+            });
 
-        uploadArea.addEventListener('dragleave', () => {
-            uploadArea.style.backgroundColor = '';
-            uploadArea.style.borderColor = '#ee4b6a';
-        });
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.backgroundColor = 'rgba(238, 75, 106, 0.1)';
+                uploadArea.style.borderColor = '#9a1750';
+            });
 
-        uploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadArea.style.backgroundColor = '';
-            uploadArea.style.borderColor = '#ee4b6a';
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.backgroundColor = '';
+                uploadArea.style.borderColor = '#ee4b6a';
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.backgroundColor = '';
+                uploadArea.style.borderColor = '#ee4b6a';
+                
+                if (e.dataTransfer.files.length) {
+                    handleFiles(e.dataTransfer.files, photosArray, storageKey, displayElement);
+                }
+            });
+
+            photoInput.addEventListener('change', (e) => {
+                if (e.target.files.length) {
+                    handleFiles(e.target.files, photosArray, storageKey, displayElement);
+                }
+            });
+        }
+
+        function handleFiles(files, photosArray, storageKey, displayElement) {
+            let filesProcessed = 0;
             
-            if (e.dataTransfer.files.length) {
-                handleFiles(e.dataTransfer.files);
-            }
-        });
-
-        photoInput.addEventListener('change', (e) => {
-            if (e.target.files.length) {
-                handleFiles(e.target.files);
-            }
-        });
-
-        function handleFiles(files) {
             for (let i = 0; i < files.length; i++) {
                 const file = files[i];
                 if (!file.type.startsWith('image/')) continue;
                 
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    const img = document.createElement('img');
-                    img.src = e.target.result;
-                    img.classList.add('photo-item');
-                    img.alt = "Memory photo";
-                    photoDisplay.appendChild(img);
+                    photosArray.push(e.target.result);
+                    filesProcessed++;
+                    
+                    // If all files processed, update display and storage
+                    if (filesProcessed === files.length) {
+                        localStorage.setItem(storageKey, JSON.stringify(photosArray));
+                        updatePhotoDisplay(displayElement, photosArray);
+                        updateCrossViewPhotos();
+                        
+                        // Show success message
+                        showPhotoUploadSuccess();
+                    }
                 };
                 reader.readAsDataURL(file);
             }
+        }
+
+        function showPhotoUploadSuccess() {
+            // Create a temporary success message
+            const successMsg = document.createElement('div');
+            successMsg.innerHTML = `
+                <div style="position: fixed; bottom: 20px; right: 20px; background-color: #4CAF50; color: white; padding: 15px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 1005;">
+                    <i class="fas fa-check-circle"></i> Photos uploaded successfully!
+                </div>
+            `;
+            document.body.appendChild(successMsg);
+            
+            setTimeout(() => {
+                successMsg.remove();
+            }, 3000);
         }
 
         // No button behavior - moves away when hovered
@@ -1655,6 +2431,15 @@
 
         // Yes button clicked - proposal accepted
         yesBtn.addEventListener('click', () => {
+            // Mark proposal as accepted
+            proposalAccepted = true;
+            localStorage.setItem('valentineProposalAccepted', 'true');
+            
+            // Show acceptance status pane
+            if (currentRole === 'recipient') {
+                acceptanceStatusPane.style.display = 'block';
+            }
+            
             // Create celebration effects
             createConfetti();
             
@@ -1685,34 +2470,29 @@
         function createConfetti() {
             const colors = ['#ee4b6a', '#9a1750', '#4CAF50', '#FFD700', '#FF6B6B'];
             
-            for (let i = 0; i < 150; i++) {
-                const confetti = document.createElement('div');
-                confetti.classList.add('confetti');
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.width = Math.random() * 15 + 5 + 'px';
-                confetti.style.height = Math.random() * 15 + 5 + 'px';
-                confetti.style.animationDelay = Math.random() * 2 + 's';
-                confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
-                
-                document.body.appendChild(confetti);
-                
-                // Remove confetti after animation
+            for (let i = 0; i < 100; i++) {
                 setTimeout(() => {
-                    confetti.remove();
-                }, 5000);
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.width = Math.random() * 12 + 5 + 'px';
+                    confetti.style.height = Math.random() * 12 + 5 + 'px';
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Remove confetti after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 10);
             }
         }
 
         // Initialize
         window.onload = function() {
-            // Add some sample images text
-            photoDisplay.innerHTML = `
-                <p style="text-align: center; color: #666; font-style: italic; width: 100%;">
-                    Upload your favorite photos together to make this page personal!
-                </p>
-            `;
-            
             // Add shake animation for password error
             const style = document.createElement('style');
             style.textContent = `
@@ -1723,7 +2503,37 @@
                 }
             `;
             document.head.appendChild(style);
+            
+            // Check if user was already logged in
+            const savedRole = localStorage.getItem('valentineCurrentRole');
+            const savedAuth = localStorage.getItem('valentineIsAuthenticated');
+            
+            if (savedRole && savedAuth === 'true') {
+                currentRole = savedRole;
+                isAuthenticated = true;
+                passwordScreen.style.display = 'none';
+                showApp();
+            }
+            
+            // Handle window resize for mobile menu
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 767) {
+                    mobileMenuBtn.style.display = 'none';
+                    mobileNav.classList.remove('active');
+                    mobileNavOverlay.style.display = 'none';
+                } else if (currentRole) {
+                    mobileMenuBtn.style.display = 'block';
+                }
+            });
         };
+        
+        // Save user state on exit
+        window.addEventListener('beforeunload', function() {
+            if (currentRole) {
+                localStorage.setItem('valentineCurrentRole', currentRole);
+                localStorage.setItem('valentineIsAuthenticated', isAuthenticated);
+            }
+        });
     </script>
 </body>
 </html>
