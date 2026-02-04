@@ -334,7 +334,7 @@
             display: none;
         }
         
-        /* Proposal Acceptance Status Pane */
+        /* Proposal Acceptance Status Pane - Now on Sender's side */
         .acceptance-status-pane {
             position: fixed;
             top: 70px;
@@ -343,12 +343,14 @@
             color: white;
             padding: 12px 20px;
             border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
             z-index: 1000;
             display: none;
             animation: slideInRight 0.5s ease;
-            max-width: 250px;
+            max-width: 280px;
             border: 3px solid white;
+            font-size: 0.9rem;
+            transition: opacity 1s ease;
         }
         
         .acceptance-status-content {
@@ -363,8 +365,15 @@
         }
         
         .acceptance-text {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             line-height: 1.4;
+        }
+        
+        .acceptance-timer {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin-top: 5px;
+            text-align: center;
         }
         
         @keyframes slideInRight {
@@ -375,6 +384,15 @@
             to {
                 transform: translateX(0);
                 opacity: 1;
+            }
+        }
+        
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
             }
         }
         
@@ -1098,7 +1116,7 @@
             .acceptance-status-pane {
                 top: 20px;
                 right: 20px;
-                max-width: 300px;
+                max-width: 320px;
             }
         }
         
@@ -1139,8 +1157,9 @@
             .acceptance-status-pane {
                 top: 70px;
                 right: 15px;
-                max-width: 220px;
+                max-width: 260px;
                 padding: 10px 15px;
+                font-size: 0.8rem;
             }
             
             .photo-item {
@@ -1205,6 +1224,24 @@
         <i class="fas fa-sign-out-alt"></i> Sign Out
     </button>
     
+    <!-- Proposal Acceptance Status Pane (Sender Only) -->
+    <div class="acceptance-status-pane" id="acceptanceStatusPane">
+        <div class="acceptance-status-content">
+            <div class="acceptance-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div>
+                <div class="acceptance-text">
+                    <strong>Great News!</strong><br>
+                    Your Valentine has accepted your proposal!
+                </div>
+                <div class="acceptance-timer" id="acceptanceTimer">
+                    This message will vanish in <span id="timerCount">10</span> seconds
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <!-- Password/Sign-in Screen -->
     <div class="password-screen" id="passwordScreen">
         <div class="password-container">
@@ -1245,19 +1282,6 @@
             <h2 class="reveal-title">Your Gift! <span class="heart">♥</span></h2>
             <div class="reveal-message" id="revealMessage"></div>
             <p style="color: #666; font-style: italic;">Hope you love this thoughtful gift!</p>
-        </div>
-    </div>
-    
-    <!-- Proposal Acceptance Status Pane (Recipient Only) -->
-    <div class="acceptance-status-pane" id="acceptanceStatusPane">
-        <div class="acceptance-status-content">
-            <div class="acceptance-icon">
-                <i class="fas fa-heart"></i>
-            </div>
-            <div class="acceptance-text">
-                <strong>You've accepted the proposal!</strong><br>
-                Your Valentine is overjoyed!
-            </div>
         </div>
     </div>
     
@@ -1659,6 +1683,11 @@
         const closeMenuBtn = document.getElementById('closeMenuBtn');
         const mobileNavLinks = document.getElementById('mobileNavLinks');
         
+        // Acceptance pane elements
+        const acceptanceStatusPane = document.getElementById('acceptanceStatusPane');
+        const acceptanceTimer = document.getElementById('acceptanceTimer');
+        const timerCount = document.getElementById('timerCount');
+        
         // Pages
         const homePage = document.getElementById('homePage');
         const senderGiftPage = document.getElementById('senderGiftPage');
@@ -1732,13 +1761,12 @@
         const responseMessage = document.getElementById('responseMessage');
         const heartsContainer = document.getElementById('heartsContainer');
         
-        // Acceptance status pane
-        const acceptanceStatusPane = document.getElementById('acceptanceStatusPane');
-        
         // State variables
         let currentRole = null; // 'sender' or 'recipient'
         let isAuthenticated = false;
         let proposalAccepted = false;
+        let acceptancePaneTimer = null;
+        let countdownInterval = null;
         
         // Default password
         let senderPassword = localStorage.getItem('valentineSenderPassword') || "love123";
@@ -1803,7 +1831,7 @@
             document.querySelector('.nav-container').style.display = 'none';
             signoutBtn.style.display = 'none';
             mobileMenuBtn.style.display = 'none';
-            acceptanceStatusPane.style.display = 'none';
+            hideAcceptancePane();
             
             // Show password screen
             passwordScreen.style.display = 'flex';
@@ -1836,6 +1864,62 @@
             mobileNav.classList.remove('active');
             mobileNavOverlay.style.display = 'none';
         });
+
+        // Show acceptance pane with countdown timer
+        function showAcceptancePane() {
+            if (currentRole !== 'sender') return;
+            
+            // Show the pane
+            acceptanceStatusPane.style.display = 'block';
+            acceptanceStatusPane.style.opacity = '1';
+            
+            // Start countdown from 10
+            let seconds = 10;
+            timerCount.textContent = seconds;
+            
+            // Clear any existing interval
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            // Start countdown
+            countdownInterval = setInterval(() => {
+                seconds--;
+                timerCount.textContent = seconds;
+                
+                if (seconds <= 0) {
+                    clearInterval(countdownInterval);
+                    hideAcceptancePane();
+                }
+            }, 1000);
+            
+            // Clear any existing timer
+            if (acceptancePaneTimer) {
+                clearTimeout(acceptancePaneTimer);
+            }
+            
+            // Set timer to hide pane after 10 seconds
+            acceptancePaneTimer = setTimeout(() => {
+                hideAcceptancePane();
+            }, 10000);
+        }
+
+        // Hide acceptance pane
+        function hideAcceptancePane() {
+            acceptanceStatusPane.style.animation = 'fadeOut 1s ease';
+            setTimeout(() => {
+                acceptanceStatusPane.style.display = 'none';
+                acceptanceStatusPane.style.animation = '';
+            }, 1000);
+            
+            // Clear intervals
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            if (acceptancePaneTimer) {
+                clearTimeout(acceptancePaneTimer);
+            }
+        }
 
         // Update mobile navigation based on current role
         function updateMobileNavigation() {
@@ -1912,8 +1996,12 @@
                 recipientFeature2.style.display = 'none';
                 recipientFeature3.style.display = 'none';
                 
-                // Hide acceptance pane
-                acceptanceStatusPane.style.display = 'none';
+                // Check if proposal was accepted and show acceptance pane
+                proposalAccepted = localStorage.getItem('valentineProposalAccepted') === 'true';
+                if (proposalAccepted) {
+                    // Show acceptance pane for sender
+                    showAcceptancePane();
+                }
                 
                 // Load saved data
                 loadSavedData();
@@ -1934,11 +2022,11 @@
                 recipientFeature2.style.display = 'block';
                 recipientFeature3.style.display = 'block';
                 
-                // Check if proposal was accepted and show acceptance pane
+                // Hide acceptance pane for recipient
+                hideAcceptancePane();
+                
+                // Check if proposal was accepted
                 proposalAccepted = localStorage.getItem('valentineProposalAccepted') === 'true';
-                if (proposalAccepted) {
-                    acceptanceStatusPane.style.display = 'block';
-                }
                 
                 // Load saved data
                 loadSavedData();
@@ -2435,10 +2523,9 @@
             proposalAccepted = true;
             localStorage.setItem('valentineProposalAccepted', 'true');
             
-            // Show acceptance status pane
-            if (currentRole === 'recipient') {
-                acceptanceStatusPane.style.display = 'block';
-            }
+            // Show acceptance pane for sender
+            // Note: This will be shown when sender logs in
+            // We could add a real-time notification system here
             
             // Create celebration effects
             createConfetti();
@@ -2464,6 +2551,9 @@
             yesBtn.style.backgroundColor = "#9a1750";
             yesBtn.disabled = true;
             noBtn.style.display = "none";
+            
+            // Show notification that sender will be notified
+            alert("Your Valentine will be notified of your acceptance when they next log in!");
         });
 
         // Create confetti effect
