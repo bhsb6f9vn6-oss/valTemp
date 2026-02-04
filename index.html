@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            color: #5d001e;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+            transition: background 1s ease;
+        }
+        
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Navigation */
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-btn {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #9a1750;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-btn:hover {
+            background-color: #9a1750;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .nav-btn.active {
+            background-color: #9a1750;
+            color: white;
+            border-color: white;
+        }
+        
+        /* Homepage Styles */
+        .welcome-section {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
+        }
+        
+        .welcome-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #9a1750;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+        
+        .welcome-subtitle {
+            font-size: 1.5rem;
+            color: #e3afbc;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+        
+        .welcome-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: #5d001e;
+        }
+        
+        .start-btn {
+            padding: 18px 50px;
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            font-weight: bold;
+            background-color: #ee4b6a;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+        }
+        
+        .start-btn:hover {
+            background-color: #9a1750;
+            transform: scale(1.05);
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            width: 250px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: #ee4b6a;
+            margin-bottom: 15px;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            color: #9a1750;
+            margin-bottom: 10px;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        /* Gift Box Page */
+        .gift-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
+        }
+        
+        .gift-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gift-box-area {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .gift-form-area {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+        
+        .gift-box {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(45deg, #9a1750, #ee4b6a);
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.5s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .gift-box:hover {
+            transform: scale(1.05);
+        }
+        
+        .gift-box.lid-open {
+            transform: rotateX(180deg);
+        }
+        
+        .gift-lid {
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(45deg, #ee4b6a, #ffafbd);
+            position: absolute;
+            top: 0;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .gift-bow {
+            width: 100%;
+            height: 60px;
+            position: absolute;
+            top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .bow-center {
+            width: 50px;
+            height: 50px;
+            background: #ffd700;
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .bow-loop {
+            width: 80px;
+            height: 40px;
+            background: #ffd700;
+            border-radius: 50%;
+            position: absolute;
+            top: 5px;
+        }
+        
+        .bow-loop.left {
+            left: 20px;
+            transform: rotate(-30deg);
+        }
+        
+        .bow-loop.right {
+            right: 20px;
+            transform: rotate(30deg);
+        }
+        
+        .gift-content {
+            padding: 60px 20px 20px;
+            color: white;
+            font-size: 1.2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .gift-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .gift-surprise {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .gift-form {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px dashed #ee4b6a;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #9a1750;
+        }
+        
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #e3afbc;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-input:focus, .form-textarea:focus {
+            border-color: #ee4b6a;
+            outline: none;
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: #ee4b6a;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: #9a1750;
+            transform: translateY(-3px);
+        }
+        
+        /* Proposal Page Styles */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            animation: fadeIn 2s ease;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #9a1750;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            color: #e3afbc;
+            font-weight: 300;
+        }
+        
+        .heart {
+            color: #ee4b6a;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 40px 0;
+            justify-content: center;
+        }
+        
+        .photo-section, .proposal-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+        
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #9a1750;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .photo-upload-area {
+            border: 3px dashed #ee4b6a;
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .photo-upload-area:hover {
+            background-color: rgba(238, 75, 106, 0.05);
+            transform: scale(1.02);
+        }
+        
+        .upload-icon {
+            font-size: 4rem;
+            color: #ee4b6a;
+            margin-bottom: 15px;
+        }
+        
+        #photoDisplay {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .photo-item {
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .proposal-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+        
+        .proposal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .proposal-btn {
+            padding: 18px 40px;
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        #yesBtn:hover {
+            background-color: #45a049;
+            transform: scale(1.1);
+        }
+        
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: relative;
+        }
+        
+        .response-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            display: none;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .response-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #9a1750;
+            margin-bottom: 20px;
+        }
+        
+        .response-message {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .celebration {
+            font-size: 4rem;
+            color: #ee4b6a;
+            margin-bottom: 20px;
+        }
+        
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart-particle {
+            position: absolute;
+            color: #ee4b6a;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatUp 5s linear infinite;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #fff;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes openGift {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .welcome-title, h1 {
+                font-size: 3rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .gift-container {
+                flex-direction: column;
+            }
+            
+            .proposal-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .proposal-btn {
+                width: 80%;
+            }
+        }
+        
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background-color: #f00;
+            opacity: 0;
+            z-index: 1000;
+            animation: confettiFall 3s linear forwards;
+        }
+        
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Gift reveal animation */
+        .gift-reveal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+        
+        .gift-reveal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .reveal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.8);
+            transition: transform 0.5s;
+            position: relative;
+        }
+        
+        .gift-reveal.active .reveal-content {
+            transform: scale(1);
+        }
+        
+        .close-reveal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #9a1750;
+            cursor: pointer;
+        }
+        
+        .reveal-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #9a1750;
+            margin-bottom: 20px;
+        }
+        
+        .reveal-message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: #f9f0f3;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Gift Reveal Modal -->
+    <div class="gift-reveal" id="giftReveal">
+        <div class="reveal-content">
+            <button class="close-reveal" id="closeReveal">&times;</button>
+            <h2 class="reveal-title">Your Gift! <span class="heart">♥</span></h2>
+            <div class="reveal-message" id="revealMessage"></div>
+            <p style="color: #666; font-style: italic;">Hope you love this thoughtful gift!</p>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="container">
+        <div class="nav-container">
+            <div class="logo">
+                <h2 style="font-family: 'Dancing Script', cursive; color: white; font-size: 2.5rem;">My Valentine <span class="heart">♥</span></h2>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn" data-page="home">Home</button>
+                <button class="nav-btn" data-page="gift">Gift Box</button>
+                <button class="nav-btn" data-page="proposal">Proposal</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Homepage -->
+    <div class="page active" id="homePage">
+        <div class="container">
+            <section class="welcome-section">
+                <h1 class="welcome-title">Welcome to Your Valentine's Surprise! <span class="heart">♥</span></h1>
+                <p class="welcome-subtitle">A special digital experience made just for you</p>
+                
+                <div class="welcome-text">
+                    <p>Hello my love,</p>
+                    <p>I've created this special website just for you to celebrate Valentine's Day in a unique and memorable way. Here you'll find heartfelt messages, shared memories, and a little surprise I've prepared for you.</p>
+                    <p>Take your time exploring each section. Start with the Gift Box to discover your Valentine's present, then check out our photo memories, and finally read my special proposal for you.</p>
+                    <p>With all my love,</p>
+                    <p style="font-family: 'Dancing Script', cursive; font-size: 2rem; margin-top: 10px;">Your Secret Admirer</p>
+                </div>
+                
+                <button class="start-btn" id="startJourney">Begin the Journey <i class="fas fa-arrow-right"></i></button>
+            </section>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3 class="feature-title">Special Gift</h3>
+                    <p>Open your personalized Valentine's gift with a surprise message just for you.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="feature-title">Love Proposal</h3>
+                    <p>Read my heartfelt proposal and let me know if you'll be my Valentine.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3 class="feature-title">Our Memories</h3>
+                    <p>Upload and view our favorite pictures together in a beautiful gallery.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Gift Box Page -->
+    <div class="page" id="giftPage">
+        <div class="container">
+            <div class="gift-section">
+                <h2 class="section-title">Your Valentine's Gift <span class="heart">♥</span></h2>
+                
+                <div class="gift-container">
+                    <div class="gift-box-area">
+                        <div class="gift-box" id="giftBox">
+                            <div class="gift-lid"></div>
+                            <div class="gift-bow">
+                                <div class="bow-loop left"></div>
+                                <div class="bow-center"></div>
+                                <div class="bow-loop right"></div>
+                            </div>
+                            <div class="gift-content">
+                                <div class="gift-message">Your Gift</div>
+                                <div class="gift-surprise">Click to open!</div>
+                            </div>
+                        </div>
+                        <p>Click on the gift box to reveal your special Valentine's surprise!</p>
+                    </div>
+                    
+                    <div class="gift-form-area">
+                        <h3 style="color: #9a1750; margin-bottom: 20px; text-align: center;">For the Sender: Add a Gift Idea</h3>
+                        <div class="gift-form">
+                            <div class="form-group">
+                                <label class="form-label" for="giftTitle">Gift Title</label>
+                                <input type="text" id="giftTitle" class="form-input" placeholder="E.g., Romantic Dinner Date">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="giftMessage">Gift Description</label>
+                                <textarea id="giftMessage" class="form-textarea" placeholder="Describe the gift you have in mind for your Valentine..."></textarea>
+                            </div>
+                            
+                            <button class="submit-btn" id="saveGift">
+                                <i class="fas fa-save"></i> Save Gift Idea
+                            </button>
+                            <p style="margin-top: 15px; font-size: 0.9rem; color: #666; text-align: center;">
+                                This gift idea will be saved for the recipient to open.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Proposal Page -->
+    <div class="page" id="proposalPage">
+        <div class="container">
+            <header>
+                <h1>Will You Be My Valentine? <span class="heart">♥</span></h1>
+                <p class="tagline">A special place to ask the most important question</p>
+            </header>
+            
+            <div class="main-content">
+                <div class="photo-section">
+                    <h2 class="section-title">Our Memories</h2>
+                    <div class="photo-upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-camera-retro"></i>
+                        </div>
+                        <p>Click here or drag and drop to add your favorite photos</p>
+                        <p><small>You can add multiple pictures</small></p>
+                        <input type="file" id="photoInput" accept="image/*" multiple style="display: none;">
+                    </div>
+                    <div id="photoDisplay"></div>
+                </div>
+                
+                <div class="proposal-section">
+                    <h2 class="section-title">My Proposal</h2>
+                    <p class="proposal-text">
+                        My dearest, from the moment we met, you've filled my life with joy and love. 
+                        Every day with you is a blessing, and my heart skips a beat every time I see you. 
+                        I can't imagine my future without you by my side. 
+                        <br><br>
+                        <span style="font-weight: 600; color: #9a1750;">Will you make me the happiest person and be my Valentine?</span>
+                    </p>
+                    
+                    <div class="proposal-buttons">
+                        <button class="proposal-btn" id="yesBtn">Yes, Absolutely! <i class="fas fa-heart"></i></button>
+                        <button class="proposal-btn" id="noBtn">Maybe Later</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="response-section" id="responseSection">
+                <div class="celebration">
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-glass-cheers"></i>
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2 class="response-title">She Said YES! <span class="heart">♥</span></h2>
+                <p class="response-message" id="responseMessage"></p>
+                <div id="notificationStatus"></div>
+            </div>
+            
+            <footer>
+                <p>Made with <span class="heart">♥</span> for the most special person | Valentine's Day 2023</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const homePage = document.getElementById('homePage');
+        const giftPage = document.getElementById('giftPage');
+        const proposalPage = document.getElementById('proposalPage');
+        const pages = document.querySelectorAll('.page');
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const startJourneyBtn = document.getElementById('startJourney');
+        
+        const uploadArea = document.getElementById('uploadArea');
+        const photoInput = document.getElementById('photoInput');
+        const photoDisplay = document.getElementById('photoDisplay');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const responseSection = document.getElementById('responseSection');
+        const responseMessage = document.getElementById('responseMessage');
+        const notificationStatus = document.getElementById('notificationStatus');
+        const heartsContainer = document.getElementById('heartsContainer');
+        
+        // Gift box elements
+        const giftBox = document.getElementById('giftBox');
+        const giftReveal = document.getElementById('giftReveal');
+        const closeReveal = document.getElementById('closeReveal');
+        const revealMessage = document.getElementById('revealMessage');
+        const saveGiftBtn = document.getElementById('saveGift');
+        const giftTitleInput = document.getElementById('giftTitle');
+        const giftMessageInput = document.getElementById('giftMessage');
+        
+        // Default gift message
+        let savedGift = {
+            title: "A Romantic Getaway",
+            message: "I've booked us a weekend at that cozy bed and breakfast you've been wanting to visit! We'll have dinner at your favorite restaurant and spend the whole weekend just enjoying each other's company."
+        };
+
+        // Navigation between pages
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const pageId = btn.getAttribute('data-page');
+                navigateToPage(pageId);
+                
+                // Update active button
+                navBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        function navigateToPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+                setTimeout(() => {
+                    page.style.display = 'none';
+                }, 50);
+            });
+            
+            // Show selected page
+            setTimeout(() => {
+                let pageToShow;
+                switch(pageId) {
+                    case 'home': pageToShow = homePage; break;
+                    case 'gift': pageToShow = giftPage; break;
+                    case 'proposal': pageToShow = proposalPage; break;
+                }
+                
+                if (pageToShow) {
+                    pageToShow.style.display = 'block';
+                    setTimeout(() => {
+                        pageToShow.classList.add('active');
+                    }, 10);
+                }
+            }, 50);
+        }
+
+        // Start journey button
+        startJourneyBtn.addEventListener('click', () => {
+            navigateToPage('gift');
+            // Update active button
+            navBtns.forEach(b => b.classList.remove('active'));
+            document.querySelector('[data-page="gift"]').classList.add('active');
+        });
+
+        // Create floating hearts
+        function createHearts() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-particle');
+                    heart.innerHTML = '♥';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                    heart.style.animationDuration = Math.random() * 3 + 5 + 's';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heartsContainer.appendChild(heart);
+                    
+                    // Remove heart after animation completes
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 7000);
+                }, i * 200);
+            }
+        }
+
+        // Create initial hearts
+        createHearts();
+        // Create more hearts every 8 seconds
+        setInterval(createHearts, 8000);
+
+        // Photo upload functionality
+        uploadArea.addEventListener('click', () => {
+            photoInput.click();
+        });
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = 'rgba(238, 75, 106, 0.1)';
+            uploadArea.style.borderColor = '#9a1750';
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.backgroundColor = '';
+            uploadArea.style.borderColor = '#ee4b6a';
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '';
+            uploadArea.style.borderColor = '#ee4b6a';
+            
+            if (e.dataTransfer.files.length) {
+                handleFiles(e.dataTransfer.files);
+            }
+        });
+
+        photoInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleFiles(e.target.files);
+            }
+        });
+
+        function handleFiles(files) {
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                if (!file.type.startsWith('image/')) continue;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.classList.add('photo-item');
+                    img.alt = "Memory photo";
+                    photoDisplay.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // No button behavior - moves away when hovered
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        // Yes button clicked - proposal accepted
+        yesBtn.addEventListener('click', () => {
+            // Create celebration effects
+            createConfetti();
+            
+            // Show response section
+            responseSection.style.display = 'block';
+            
+            // Scroll to response section
+            responseSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Create personalized response message
+            const messages = [
+                "Hooray! I'm over the moon! You've just made me the happiest person in the world!",
+                "Yes! This is the best day of my life! I promise to make every Valentine's Day special for you!",
+                "My heart is bursting with joy! I can't wait to celebrate our love today and every day!"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            responseMessage.textContent = randomMessage;
+            
+            // Create notification for the sender
+            notifySender();
+            
+            // Change button text and disable
+            yesBtn.innerHTML = "She Said YES! <i class='fas fa-heart'></i>";
+            yesBtn.style.backgroundColor = "#9a1750";
+            yesBtn.disabled = true;
+            noBtn.style.display = "none";
+        });
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#ee4b6a', '#9a1750', '#4CAF50', '#FFD700', '#FF6B6B'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.width = Math.random() * 15 + 5 + 'px';
+                confetti.style.height = Math.random() * 15 + 5 + 'px';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+                
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Simulate sending notification to the sender
+        function notifySender() {
+            notificationStatus.innerHTML = `
+                <div style="background-color: #e8f5e9; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <h3 style="color: #4CAF50; margin-bottom: 10px;"><i class="fas fa-paper-plane"></i> Notification Sent!</h3>
+                    <p>The sender has been notified that you accepted the proposal!</p>
+                    <p><small>This is a simulation. In a real application, this would send an email or text notification.</small></p>
+                </div>
+            `;
+            
+            // In a real application, you would send an AJAX request to a server here
+            console.log("Proposal accepted! Sender has been notified.");
+            
+            // Simulate sending an email notification
+            setTimeout(() => {
+                const emailDiv = document.createElement('div');
+                emailDiv.style.backgroundColor = '#f0f7ff';
+                emailDiv.style.padding = '15px';
+                emailDiv.style.borderRadius = '10px';
+                emailDiv.style.marginTop = '15px';
+                emailDiv.innerHTML = `
+                    <p><strong>Simulated Email Notification:</strong></p>
+                    <p>Subject: Great News! Your Valentine's Proposal Was Accepted! 💖</p>
+                    <p>Dear Sender,</p>
+                    <p>We're thrilled to inform you that your Valentine's Day proposal has been accepted! Your special someone said YES!</p>
+                    <p>This calls for a celebration! Wishing you both a lifetime of love and happiness.</p>
+                    <p>With love,<br>The Valentine's Proposal Team</p>
+                `;
+                notificationStatus.appendChild(emailDiv);
+            }, 1500);
+        }
+
+        // Gift Box Functionality
+        giftBox.addEventListener('click', () => {
+            // Animate the gift box
+            giftBox.style.animation = 'openGift 0.5s ease';
+            
+            setTimeout(() => {
+                // Show the gift reveal modal
+                revealGift();
+                
+                // Reset animation
+                giftBox.style.animation = '';
+            }, 500);
+        });
+
+        function revealGift() {
+            // Display the saved gift
+            revealMessage.innerHTML = `
+                <h3 style="color: #9a1750; margin-bottom: 10px;">${savedGift.title}</h3>
+                <p>${savedGift.message}</p>
+            `;
+            
+            // Show the modal
+            giftReveal.classList.add('active');
+        }
+
+        // Close gift reveal modal
+        closeReveal.addEventListener('click', () => {
+            giftReveal.classList.remove('active');
+        });
+
+        // Save gift idea
+        saveGiftBtn.addEventListener('click', () => {
+            const title = giftTitleInput.value.trim();
+            const message = giftMessageInput.value.trim();
+            
+            if (!title || !message) {
+                alert("Please fill in both the gift title and description!");
+                return;
+            }
+            
+            // Save the gift
+            savedGift = {
+                title: title,
+                message: message
+            };
+            
+            // Show confirmation
+            const originalText = saveGiftBtn.innerHTML;
+            saveGiftBtn.innerHTML = '<i class="fas fa-check"></i> Gift Saved!';
+            saveGiftBtn.style.backgroundColor = '#4CAF50';
+            
+            // Reset button after 2 seconds
+            setTimeout(() => {
+                saveGiftBtn.innerHTML = originalText;
+                saveGiftBtn.style.backgroundColor = '';
+            }, 2000);
+            
+            console.log("Gift saved:", savedGift);
+        });
+
+        // Initialize with some sample images
+        window.onload = function() {
+            // Start on homepage
+            navigateToPage('home');
+            
+            // Add some sample images text
+            photoDisplay.innerHTML = `
+                <p style="text-align: center; color: #666; font-style: italic; width: 100%;">
+                    Upload your favorite photos together to make this page personal!
+                </p>
+            `;
+        };
+    </script>
+</body>
+</html>
