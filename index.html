@@ -147,53 +147,6 @@
             color: #666;
         }
         
-        /* Role Selection */
-        .role-selection {
-            text-align: center;
-            margin-bottom: 30px;
-            padding: 20px;
-            background-color: rgba(255, 255, 255, 0.9);
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            display: none;
-        }
-        
-        .role-title {
-            font-family: 'Dancing Script', cursive;
-            font-size: 2.5rem;
-            color: #9a1750;
-            margin-bottom: 15px;
-        }
-        
-        .role-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .role-btn {
-            padding: 12px 30px;
-            font-size: 1.2rem;
-            background-color: #ee4b6a;
-            color: white;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-weight: 600;
-        }
-        
-        .role-btn:hover {
-            background-color: #9a1750;
-            transform: translateY(-3px);
-        }
-        
-        .role-btn.active {
-            background-color: #9a1750;
-            transform: scale(1.05);
-        }
-        
         /* Navigation */
         .nav-container {
             display: flex;
@@ -233,6 +186,11 @@
             background-color: #9a1750;
             color: white;
             border-color: white;
+        }
+        
+        /* Role-based navigation */
+        .sender-nav, .recipient-nav {
+            display: none;
         }
         
         /* Homepage Styles */
@@ -323,7 +281,7 @@
             font-family: 'Dancing Script', cursive;
         }
         
-        /* Gift Box Page */
+        /* Gift Pages */
         .gift-section {
             background-color: rgba(255, 255, 255, 0.9);
             border-radius: 20px;
@@ -336,7 +294,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 40px;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
         }
         
@@ -368,10 +326,6 @@
         
         .gift-box:hover {
             transform: scale(1.05);
-        }
-        
-        .gift-box.lid-open {
-            transform: rotateX(180deg);
         }
         
         .gift-lid {
@@ -522,7 +476,16 @@
             text-align: center;
         }
         
-        /* Proposal Page Styles */
+        .gift-status {
+            background-color: #f0f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: #1976d2;
+            text-align: center;
+        }
+        
+        /* Proposal Page Styles - Recipient Only */
         header {
             text-align: center;
             padding: 30px 0;
@@ -702,6 +665,48 @@
             animation: floatUp 5s linear infinite;
         }
         
+        /* Sender Dashboard Styles */
+        .dashboard-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
+        }
+        
+        .dashboard-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        
+        .dashboard-card {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #ee4b6a;
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+        
+        .dashboard-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #9a1750;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .dashboard-message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #5d001e;
+            margin-bottom: 20px;
+        }
+        
         footer {
             text-align: center;
             margin-top: 40px;
@@ -763,7 +768,7 @@
                 justify-content: center;
             }
             
-            .gift-container {
+            .gift-container, .dashboard-container {
                 flex-direction: column;
             }
             
@@ -891,7 +896,7 @@
             </form>
             
             <div class="password-instructions">
-                <p><strong>For the Sender:</strong> Enter the password you created to access the gift editor.</p>
+                <p><strong>For the Sender:</strong> Enter the password to access the gift editor.</p>
                 <p><strong>For the Recipient:</strong> You don't need a password. Just close this screen to view the proposal.</p>
                 <p style="margin-top: 10px; font-size: 0.8rem;">
                     <button id="skipPassword" style="background: none; border: none; color: #ee4b6a; text-decoration: underline; cursor: pointer;">
@@ -912,45 +917,53 @@
         </div>
     </div>
     
-    <!-- Role Selection -->
-    <div class="container">
-        <div class="role-selection" id="roleSelection">
-            <h2 class="role-title">Who are you? <span class="heart">♥</span></h2>
-            <p style="margin-bottom: 20px; color: #5d001e;">Select your role to access the appropriate features</p>
-            <div class="role-buttons">
-                <button class="role-btn" id="senderBtn">I'm the Sender (I'm creating the proposal)</button>
-                <button class="role-btn" id="recipientBtn">I'm the Recipient (I'm receiving the proposal)</button>
-            </div>
-        </div>
-    </div>
-    
     <!-- Navigation -->
     <div class="container">
         <div class="nav-container">
             <div class="logo">
                 <h2 style="font-family: 'Dancing Script', cursive; color: white; font-size: 2.5rem;">My Valentine <span class="heart">♥</span></h2>
             </div>
-            <div class="nav-links">
+            
+            <!-- Sender Navigation -->
+            <div class="nav-links sender-nav">
                 <button class="nav-btn" data-page="home">Home</button>
-                <button class="nav-btn" data-page="gift">Gift Box</button>
+                <button class="nav-btn" data-page="sender-gift">Create Gift</button>
+                <button class="nav-btn" data-page="sender-view">View Recipient's Gift</button>
+            </div>
+            
+            <!-- Recipient Navigation -->
+            <div class="nav-links recipient-nav">
+                <button class="nav-btn" data-page="home">Home</button>
+                <button class="nav-btn" data-page="recipient-gift">Your Gift</button>
                 <button class="nav-btn" data-page="proposal">Proposal</button>
             </div>
         </div>
     </div>
     
-    <!-- Homepage -->
+    <!-- Homepage (Shared) -->
     <div class="page active" id="homePage">
         <div class="container">
             <section class="welcome-section">
                 <h1 class="welcome-title">Welcome to Your Valentine's Surprise! <span class="heart">♥</span></h1>
                 <p class="welcome-subtitle">A special digital experience made just for you</p>
                 
-                <div class="welcome-text">
-                    <p>Hello my love,</p>
-                    <p>I've created this special website just for you to celebrate Valentine's Day in a unique and memorable way. Here you'll find heartfelt messages, shared memories, and a little surprise I've prepared for you.</p>
-                    <p>Take your time exploring each section. Start with the Gift Box to discover your Valentine's present, then check out our photo memories, and finally read my special proposal for you.</p>
-                    <p>With all my love,</p>
-                    <p style="font-family: 'Dancing Script', cursive; font-size: 2rem; margin-top: 10px;">Your Secret Admirer</p>
+                <div id="senderWelcome" style="display: none;">
+                    <div class="welcome-text">
+                        <p>Hello Sender,</p>
+                        <p>You've created this special website to surprise your Valentine! Here you can create a personalized gift and see what your Valentine wants as a gift.</p>
+                        <p>Use the navigation to create a gift for your Valentine, or view what gift your Valentine has requested.</p>
+                        <p>Make this Valentine's Day unforgettable!</p>
+                    </div>
+                </div>
+                
+                <div id="recipientWelcome" style="display: none;">
+                    <div class="welcome-text">
+                        <p>Hello my love,</p>
+                        <p>I've created this special website just for you to celebrate Valentine's Day in a unique and memorable way. Here you'll find heartfelt messages, shared memories, and a little surprise I've prepared for you.</p>
+                        <p>Take your time exploring each section. Start with Your Gift to see what I've prepared for you, then read my special proposal.</p>
+                        <p>With all my love,</p>
+                        <p style="font-family: 'Dancing Script', cursive; font-size: 2rem; margin-top: 10px;">Your Secret Admirer</p>
+                    </div>
                 </div>
                 
                 <button class="start-btn" id="startJourney">Begin the Journey <i class="fas fa-arrow-right"></i></button>
@@ -961,8 +974,9 @@
                     <div class="feature-icon">
                         <i class="fas fa-gift"></i>
                     </div>
-                    <h3 class="feature-title">Special Gift</h3>
-                    <p>Open your personalized Valentine's gift with a surprise message just for you.</p>
+                    <h3 class="feature-title">Special Gifts</h3>
+                    <p id="senderFeature1">Create a gift for your Valentine and see what they want</p>
+                    <p id="recipientFeature1" style="display: none;">Open your personalized Valentine's gift with a surprise message</p>
                 </div>
                 
                 <div class="feature-card">
@@ -970,7 +984,8 @@
                         <i class="fas fa-heart"></i>
                     </div>
                     <h3 class="feature-title">Love Proposal</h3>
-                    <p>Read my heartfelt proposal and let me know if you'll be my Valentine.</p>
+                    <p id="senderFeature2">Your Valentine will receive a special proposal</p>
+                    <p id="recipientFeature2" style="display: none;">Read my heartfelt proposal and let me know if you'll be my Valentine</p>
                 </div>
                 
                 <div class="feature-card">
@@ -984,15 +999,104 @@
         </div>
     </div>
     
-    <!-- Gift Box Page -->
-    <div class="page" id="giftPage">
+    <!-- Sender Gift Creation Page -->
+    <div class="page" id="senderGiftPage">
+        <div class="container">
+            <div class="gift-section">
+                <h2 class="section-title">Create a Gift for Your Valentine <span class="heart">♥</span></h2>
+                
+                <div class="gift-container">
+                    <div class="gift-box-area">
+                        <div class="gift-box" id="senderGiftBox">
+                            <div class="gift-lid"></div>
+                            <div class="gift-bow">
+                                <div class="bow-loop left"></div>
+                                <div class="bow-center"></div>
+                                <div class="bow-loop right"></div>
+                            </div>
+                            <div class="gift-content">
+                                <div class="gift-message">Your Gift</div>
+                                <div class="gift-surprise">Preview</div>
+                            </div>
+                        </div>
+                        <p>This is how your gift will appear to your Valentine</p>
+                    </div>
+                    
+                    <div class="gift-form-area">
+                        <h3 style="color: #9a1750; margin-bottom: 20px; text-align: center;">Create Your Valentine's Gift</h3>
+                        <div class="gift-form">
+                            <div class="form-group">
+                                <label class="form-label" for="senderGiftTitle">Gift Title</label>
+                                <input type="text" id="senderGiftTitle" class="form-input" placeholder="E.g., Romantic Dinner Date">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="senderGiftMessage">Gift Description</label>
+                                <textarea id="senderGiftMessage" class="form-textarea" placeholder="Describe the gift you have planned for your Valentine..."></textarea>
+                            </div>
+                            
+                            <button class="submit-btn" id="saveSenderGift">
+                                <i class="fas fa-save"></i> Save Gift for Valentine
+                            </button>
+                            <div id="senderGiftSavedMessage" class="gift-saved-message" style="display: none;">
+                                <p><i class="fas fa-check-circle"></i> Gift saved! Your Valentine can now view it.</p>
+                            </div>
+                            <p style="margin-top: 15px; font-size: 0.9rem; color: #666; text-align: center;">
+                                This gift will be visible to your Valentine on their gift page.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sender View Recipient's Gift Page -->
+    <div class="page" id="senderViewPage">
+        <div class="container">
+            <div class="dashboard-section">
+                <h2 class="section-title">Your Valentine's Gift Request <span class="heart">♥</span></h2>
+                
+                <div class="dashboard-container">
+                    <div class="dashboard-card">
+                        <h3 class="dashboard-title">What Your Valentine Wants</h3>
+                        <div id="recipientGiftRequest" class="dashboard-message">
+                            <p>Your Valentine hasn't specified a gift preference yet.</p>
+                            <p style="font-style: italic; color: #666; margin-top: 10px;">They can add their gift request on their gift page.</p>
+                        </div>
+                        
+                        <div class="gift-status">
+                            <p><i class="fas fa-info-circle"></i> This is the gift your Valentine would like to receive.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3 class="dashboard-title">Your Created Gift</h3>
+                        <div id="senderCreatedGift" class="dashboard-message">
+                            <p>You haven't created a gift for your Valentine yet.</p>
+                            <p style="font-style: italic; color: #666; margin-top: 10px;">Create a gift on the "Create Gift" page.</p>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 20px;">
+                            <button class="nav-btn" data-page="sender-gift" style="background-color: #ee4b6a; color: white;">
+                                <i class="fas fa-gift"></i> Create or Edit Gift
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recipient Gift Page -->
+    <div class="page" id="recipientGiftPage">
         <div class="container">
             <div class="gift-section">
                 <h2 class="section-title">Your Valentine's Gift <span class="heart">♥</span></h2>
                 
                 <div class="gift-container">
                     <div class="gift-box-area">
-                        <div class="gift-box" id="giftBox">
+                        <div class="gift-box" id="recipientGiftBox">
                             <div class="gift-lid"></div>
                             <div class="gift-bow">
                                 <div class="bow-loop left"></div>
@@ -1004,50 +1108,32 @@
                                 <div class="gift-surprise">Click to open!</div>
                             </div>
                         </div>
-                        <p>Click on the gift box to reveal your special Valentine's surprise!</p>
+                        <p>Click on the gift box to reveal your Valentine's surprise!</p>
                     </div>
                     
-                    <!-- Sender View - Can add/edit gift -->
-                    <div class="gift-form-area" id="senderGiftForm">
-                        <h3 style="color: #9a1750; margin-bottom: 20px; text-align: center;">Add a Gift for Your Valentine</h3>
+                    <!-- Recipient can add their own gift request -->
+                    <div class="gift-form-area">
+                        <h3 style="color: #9a1750; margin-bottom: 20px; text-align: center;">What Would You Like as a Gift?</h3>
                         <div class="gift-form">
                             <div class="form-group">
-                                <label class="form-label" for="giftTitle">Gift Title</label>
-                                <input type="text" id="giftTitle" class="form-input" placeholder="E.g., Romantic Dinner Date">
+                                <label class="form-label" for="recipientGiftTitle">Gift Idea</label>
+                                <input type="text" id="recipientGiftTitle" class="form-input" placeholder="E.g., A day at the spa">
                             </div>
                             
                             <div class="form-group">
-                                <label class="form-label" for="giftMessage">Gift Description</label>
-                                <textarea id="giftMessage" class="form-textarea" placeholder="Describe the gift you have in mind for your Valentine..."></textarea>
+                                <label class="form-label" for="recipientGiftMessage">Gift Description</label>
+                                <textarea id="recipientGiftMessage" class="form-textarea" placeholder="Describe what you would love to receive..."></textarea>
                             </div>
                             
-                            <button class="submit-btn" id="saveGift">
-                                <i class="fas fa-save"></i> Save Gift Idea
+                            <button class="submit-btn" id="saveRecipientGift">
+                                <i class="fas fa-heart"></i> Save My Gift Preference
                             </button>
-                            <div id="giftSavedMessage" class="gift-saved-message" style="display: none;">
-                                <p><i class="fas fa-check-circle"></i> Gift saved! The recipient can now view it but cannot change it.</p>
+                            <div id="recipientGiftSavedMessage" class="gift-saved-message" style="display: none;">
+                                <p><i class="fas fa-check-circle"></i> Gift preference saved! Your Valentine can see what you'd like.</p>
                             </div>
                             <p style="margin-top: 15px; font-size: 0.9rem; color: #666; text-align: center;">
-                                Only you (the sender) can add or edit this gift.
+                                Your gift preference will be visible to your Valentine.
                             </p>
-                        </div>
-                    </div>
-                    
-                    <!-- Recipient View - Can only view gift -->
-                    <div class="gift-form-area" id="recipientGiftView" style="display: none;">
-                        <h3 style="color: #9a1750; margin-bottom: 20px; text-align: center;">Your Valentine's Gift</h3>
-                        <div class="gift-view-only">
-                            <div id="viewGiftTitle" style="font-size: 1.5rem; font-weight: 600; color: #9a1750; margin-bottom: 15px;">
-                                A Romantic Getaway
-                            </div>
-                            <div id="viewGiftMessage" style="font-size: 1.1rem; line-height: 1.6; color: #5d001e; margin-bottom: 20px;">
-                                I've booked us a weekend at that cozy bed and breakfast you've been wanting to visit! We'll have dinner at your favorite restaurant and spend the whole weekend just enjoying each other's company.
-                            </div>
-                            <div style="background-color: #f9f0f3; padding: 15px; border-radius: 10px; margin-top: 20px;">
-                                <p style="color: #666; font-style: italic; margin: 0;">
-                                    <i class="fas fa-lock"></i> This gift was prepared by your Valentine. You can view it but cannot change it.
-                                </p>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -1055,7 +1141,7 @@
         </div>
     </div>
     
-    <!-- Proposal Page -->
+    <!-- Proposal Page (Recipient Only) -->
     <div class="page" id="proposalPage">
         <div class="container">
             <header>
@@ -1118,24 +1204,52 @@
         const passwordError = document.getElementById('passwordError');
         const skipPasswordBtn = document.getElementById('skipPassword');
         
+        // Pages
         const homePage = document.getElementById('homePage');
-        const giftPage = document.getElementById('giftPage');
+        const senderGiftPage = document.getElementById('senderGiftPage');
+        const senderViewPage = document.getElementById('senderViewPage');
+        const recipientGiftPage = document.getElementById('recipientGiftPage');
         const proposalPage = document.getElementById('proposalPage');
         const pages = document.querySelectorAll('.page');
+        
+        // Navigation
         const navBtns = document.querySelectorAll('.nav-btn');
+        const senderNav = document.querySelector('.sender-nav');
+        const recipientNav = document.querySelector('.recipient-nav');
         const startJourneyBtn = document.getElementById('startJourney');
         
-        // Role selection elements
-        const roleSelection = document.getElementById('roleSelection');
-        const senderBtn = document.getElementById('senderBtn');
-        const recipientBtn = document.getElementById('recipientBtn');
+        // Welcome messages
+        const senderWelcome = document.getElementById('senderWelcome');
+        const recipientWelcome = document.getElementById('recipientWelcome');
+        const senderFeature1 = document.getElementById('senderFeature1');
+        const senderFeature2 = document.getElementById('senderFeature2');
+        const recipientFeature1 = document.getElementById('recipientFeature1');
+        const recipientFeature2 = document.getElementById('recipientFeature2');
         
-        // Gift page elements
-        const senderGiftForm = document.getElementById('senderGiftForm');
-        const recipientGiftView = document.getElementById('recipientGiftView');
-        const viewGiftTitle = document.getElementById('viewGiftTitle');
-        const viewGiftMessage = document.getElementById('viewGiftMessage');
+        // Gift elements
+        const senderGiftBox = document.getElementById('senderGiftBox');
+        const recipientGiftBox = document.getElementById('recipientGiftBox');
+        const giftReveal = document.getElementById('giftReveal');
+        const closeReveal = document.getElementById('closeReveal');
+        const revealMessage = document.getElementById('revealMessage');
         
+        // Sender gift form
+        const saveSenderGiftBtn = document.getElementById('saveSenderGift');
+        const senderGiftTitleInput = document.getElementById('senderGiftTitle');
+        const senderGiftMessageInput = document.getElementById('senderGiftMessage');
+        const senderGiftSavedMessage = document.getElementById('senderGiftSavedMessage');
+        
+        // Recipient gift form
+        const saveRecipientGiftBtn = document.getElementById('saveRecipientGift');
+        const recipientGiftTitleInput = document.getElementById('recipientGiftTitle');
+        const recipientGiftMessageInput = document.getElementById('recipientGiftMessage');
+        const recipientGiftSavedMessage = document.getElementById('recipientGiftSavedMessage');
+        
+        // View elements
+        const recipientGiftRequest = document.getElementById('recipientGiftRequest');
+        const senderCreatedGift = document.getElementById('senderCreatedGift');
+        
+        // Proposal elements
         const uploadArea = document.getElementById('uploadArea');
         const photoInput = document.getElementById('photoInput');
         const photoDisplay = document.getElementById('photoDisplay');
@@ -1145,29 +1259,22 @@
         const responseMessage = document.getElementById('responseMessage');
         const heartsContainer = document.getElementById('heartsContainer');
         
-        // Gift box elements
-        const giftBox = document.getElementById('giftBox');
-        const giftReveal = document.getElementById('giftReveal');
-        const closeReveal = document.getElementById('closeReveal');
-        const revealMessage = document.getElementById('revealMessage');
-        const saveGiftBtn = document.getElementById('saveGift');
-        const giftTitleInput = document.getElementById('giftTitle');
-        const giftMessageInput = document.getElementById('giftMessage');
-        const giftSavedMessage = document.getElementById('giftSavedMessage');
-        
         // State variables
         let currentRole = null; // 'sender' or 'recipient'
-        let giftSaved = false;
         let isAuthenticated = false;
         
-        // Default password (in a real app, this should be set by the sender)
-        // For demo purposes, we'll use a default password that can be changed
+        // Default password
         let senderPassword = localStorage.getItem('valentineSenderPassword') || "love123";
         
-        // Default gift message
-        let savedGift = {
-            title: "A Romantic Getaway",
-            message: "I've booked us a weekend at that cozy bed and breakfast you've been wanting to visit! We'll have dinner at your favorite restaurant and spend the whole weekend just enjoying each other's company."
+        // Gift data
+        let senderGift = {
+            title: "",
+            message: ""
+        };
+        
+        let recipientGift = {
+            title: "",
+            message: ""
         };
 
         // Password Form Submission
@@ -1176,11 +1283,12 @@
             const enteredPassword = passwordInput.value.trim();
             
             if (enteredPassword === senderPassword) {
-                // Password is correct
+                // Password is correct - Sender access
                 isAuthenticated = true;
+                currentRole = 'sender';
                 passwordError.style.display = 'none';
                 passwordScreen.style.display = 'none';
-                showRoleSelection();
+                showApp();
             } else {
                 // Password is incorrect
                 passwordError.style.display = 'block';
@@ -1199,82 +1307,97 @@
         skipPasswordBtn.addEventListener('click', function() {
             passwordScreen.style.display = 'none';
             isAuthenticated = false;
-            showRoleSelection();
+            currentRole = 'recipient';
+            showApp();
         });
 
-        // Show role selection screen
-        function showRoleSelection() {
-            roleSelection.style.display = 'block';
+        // Show the main application
+        function showApp() {
+            // Show navigation
             document.querySelector('.nav-container').style.display = 'flex';
             
-            // If authenticated (sender), automatically select sender role
-            if (isAuthenticated) {
-                selectRole('sender');
-                roleSelection.style.display = 'none';
-            }
-        }
-
-        // Role Selection
-        senderBtn.addEventListener('click', () => {
-            if (!isAuthenticated) {
-                // If not authenticated, show password screen again
-                alert("You need to enter the password to access sender features.");
-                passwordScreen.style.display = 'flex';
-                return;
-            }
-            selectRole('sender');
-        });
-        
-        recipientBtn.addEventListener('click', () => {
-            selectRole('recipient');
-        });
-        
-        function selectRole(role) {
-            currentRole = role;
-            
-            // Update UI for role
-            senderBtn.classList.remove('active');
-            recipientBtn.classList.remove('active');
-            
-            if (role === 'sender') {
-                senderBtn.classList.add('active');
-                // Show sender gift form, hide recipient view
-                senderGiftForm.style.display = 'block';
-                recipientGiftView.style.display = 'none';
+            // Show appropriate navigation
+            if (currentRole === 'sender') {
+                senderNav.style.display = 'flex';
+                recipientNav.style.display = 'none';
                 
-                // Pre-fill form with saved gift if exists
-                if (savedGift) {
-                    giftTitleInput.value = savedGift.title;
-                    giftMessageInput.value = savedGift.message;
-                }
+                // Update welcome message for sender
+                senderWelcome.style.display = 'block';
+                recipientWelcome.style.display = 'none';
+                senderFeature1.style.display = 'block';
+                senderFeature2.style.display = 'block';
+                recipientFeature1.style.display = 'none';
+                recipientFeature2.style.display = 'none';
                 
-                // If gift is already saved, disable the form
-                if (giftSaved) {
-                    giftTitleInput.disabled = true;
-                    giftMessageInput.disabled = true;
-                    saveGiftBtn.innerHTML = '<i class="fas fa-lock"></i> Gift Locked';
-                    saveGiftBtn.disabled = true;
-                    saveGiftBtn.style.backgroundColor = '#cccccc';
-                    giftSavedMessage.style.display = 'block';
-                }
+                // Load saved data
+                loadSavedGifts();
+                updateSenderViews();
             } else {
-                recipientBtn.classList.add('active');
-                // Show recipient gift view, hide sender form
-                senderGiftForm.style.display = 'none';
-                recipientGiftView.style.display = 'block';
+                senderNav.style.display = 'none';
+                recipientNav.style.display = 'flex';
                 
-                // Update the view with saved gift
-                updateGiftView();
+                // Update welcome message for recipient
+                senderWelcome.style.display = 'none';
+                recipientWelcome.style.display = 'block';
+                senderFeature1.style.display = 'none';
+                senderFeature2.style.display = 'none';
+                recipientFeature1.style.display = 'block';
+                recipientFeature2.style.display = 'block';
+                
+                // Load saved data
+                loadSavedGifts();
+                updateRecipientViews();
             }
             
-            // Hide role selection after choosing
-            roleSelection.style.display = 'none';
+            // Start on homepage
+            navigateToPage('home');
         }
 
-        function updateGiftView() {
-            if (savedGift) {
-                viewGiftTitle.textContent = savedGift.title;
-                viewGiftMessage.textContent = savedGift.message;
+        // Load saved gifts from localStorage
+        function loadSavedGifts() {
+            const savedSenderGift = localStorage.getItem('valentineSenderGift');
+            const savedRecipientGift = localStorage.getItem('valentineRecipientGift');
+            
+            if (savedSenderGift) {
+                senderGift = JSON.parse(savedSenderGift);
+            }
+            
+            if (savedRecipientGift) {
+                recipientGift = JSON.parse(savedRecipientGift);
+            }
+        }
+
+        // Update sender views
+        function updateSenderViews() {
+            // Update sender gift form if gift exists
+            if (senderGift.title) {
+                senderGiftTitleInput.value = senderGift.title;
+                senderGiftMessageInput.value = senderGift.message;
+            }
+            
+            // Update recipient gift request view
+            if (recipientGift.title) {
+                recipientGiftRequest.innerHTML = `
+                    <h4 style="color: #9a1750; margin-bottom: 10px;">${recipientGift.title}</h4>
+                    <p>${recipientGift.message}</p>
+                `;
+            }
+            
+            // Update sender created gift view
+            if (senderGift.title) {
+                senderCreatedGift.innerHTML = `
+                    <h4 style="color: #9a1750; margin-bottom: 10px;">${senderGift.title}</h4>
+                    <p>${senderGift.message}</p>
+                `;
+            }
+        }
+
+        // Update recipient views
+        function updateRecipientViews() {
+            // Update recipient gift request form if exists
+            if (recipientGift.title) {
+                recipientGiftTitleInput.value = recipientGift.title;
+                recipientGiftMessageInput.value = recipientGift.message;
             }
         }
 
@@ -1304,7 +1427,9 @@
                 let pageToShow;
                 switch(pageId) {
                     case 'home': pageToShow = homePage; break;
-                    case 'gift': pageToShow = giftPage; break;
+                    case 'sender-gift': pageToShow = senderGiftPage; break;
+                    case 'sender-view': pageToShow = senderViewPage; break;
+                    case 'recipient-gift': pageToShow = recipientGiftPage; break;
                     case 'proposal': pageToShow = proposalPage; break;
                 }
                 
@@ -1319,10 +1444,13 @@
 
         // Start journey button
         startJourneyBtn.addEventListener('click', () => {
-            navigateToPage('gift');
-            // Update active button
-            navBtns.forEach(b => b.classList.remove('active'));
-            document.querySelector('[data-page="gift"]').classList.add('active');
+            if (currentRole === 'sender') {
+                navigateToPage('sender-gift');
+                document.querySelector('[data-page="sender-gift"]').classList.add('active');
+            } else {
+                navigateToPage('recipient-gift');
+                document.querySelector('[data-page="recipient-gift"]').classList.add('active');
+            }
         });
 
         // Create floating hearts
@@ -1351,7 +1479,122 @@
         // Create more hearts every 8 seconds
         setInterval(createHearts, 8000);
 
-        // Photo upload functionality
+        // Save sender gift
+        saveSenderGiftBtn.addEventListener('click', () => {
+            const title = senderGiftTitleInput.value.trim();
+            const message = senderGiftMessageInput.value.trim();
+            
+            if (!title || !message) {
+                alert("Please fill in both the gift title and description!");
+                return;
+            }
+            
+            // Save the gift
+            senderGift = {
+                title: title,
+                message: message
+            };
+            
+            // Show success message
+            senderGiftSavedMessage.style.display = 'block';
+            
+            // Store in localStorage for persistence
+            localStorage.setItem('valentineSenderGift', JSON.stringify(senderGift));
+            
+            // Update views
+            updateSenderViews();
+            
+            // Show success for 3 seconds
+            setTimeout(() => {
+                senderGiftSavedMessage.style.display = 'none';
+            }, 3000);
+        });
+
+        // Save recipient gift preference
+        saveRecipientGiftBtn.addEventListener('click', () => {
+            const title = recipientGiftTitleInput.value.trim();
+            const message = recipientGiftMessageInput.value.trim();
+            
+            if (!title || !message) {
+                alert("Please fill in both the gift idea and description!");
+                return;
+            }
+            
+            // Save the gift preference
+            recipientGift = {
+                title: title,
+                message: message
+            };
+            
+            // Show success message
+            recipientGiftSavedMessage.style.display = 'block';
+            
+            // Store in localStorage for persistence
+            localStorage.setItem('valentineRecipientGift', JSON.stringify(recipientGift));
+            
+            // Show success for 3 seconds
+            setTimeout(() => {
+                recipientGiftSavedMessage.style.display = 'none';
+            }, 3000);
+        });
+
+        // Recipient gift box click - shows sender's gift
+        recipientGiftBox.addEventListener('click', () => {
+            if (!senderGift.title) {
+                alert("Your Valentine hasn't created a gift for you yet!");
+                return;
+            }
+            
+            // Animate the gift box
+            recipientGiftBox.style.animation = 'openGift 0.5s ease';
+            
+            setTimeout(() => {
+                // Show the gift reveal modal
+                revealMessage.innerHTML = `
+                    <h3 style="color: #9a1750; margin-bottom: 10px;">${senderGift.title}</h3>
+                    <p>${senderGift.message}</p>
+                `;
+                
+                // Show the modal
+                giftReveal.classList.add('active');
+                
+                // Reset animation
+                recipientGiftBox.style.animation = '';
+            }, 500);
+        });
+
+        // Sender gift box click - previews their own gift
+        senderGiftBox.addEventListener('click', () => {
+            if (!senderGift.title) {
+                alert("You haven't created a gift yet!");
+                return;
+            }
+            
+            // Animate the gift box
+            senderGiftBox.style.animation = 'openGift 0.5s ease';
+            
+            setTimeout(() => {
+                // Show the gift reveal modal
+                revealMessage.innerHTML = `
+                    <h3 style="color: #9a1750; margin-bottom: 10px;">${senderGift.title}</h3>
+                    <p>${senderGift.message}</p>
+                    <p style="margin-top: 15px; color: #666; font-style: italic;">This is how your gift will appear to your Valentine</p>
+                `;
+                
+                // Show the modal
+                giftReveal.classList.add('active');
+                
+                // Reset animation
+                senderGiftBox.style.animation = '';
+            }, 500);
+        });
+
+        // Close gift reveal modal
+        closeReveal.addEventListener('click', () => {
+            giftReveal.classList.remove('active');
+        });
+
+        // Photo upload functionality (for recipient)
         uploadArea.addEventListener('click', () => {
             photoInput.click();
         });
@@ -1461,98 +1704,14 @@
             }
         }
 
-        // Gift Box Functionality
-        giftBox.addEventListener('click', () => {
-            // Animate the gift box
-            giftBox.style.animation = 'openGift 0.5s ease';
-            
-            setTimeout(() => {
-                // Show the gift reveal modal
-                revealGift();
-                
-                // Reset animation
-                giftBox.style.animation = '';
-            }, 500);
-        });
-
-        function revealGift() {
-            // Display the saved gift
-            revealMessage.innerHTML = `
-                <h3 style="color: #9a1750; margin-bottom: 10px;">${savedGift.title}</h3>
-                <p>${savedGift.message}</p>
-            `;
-            
-            // Show the modal
-            giftReveal.classList.add('active');
-        }
-
-        // Close gift reveal modal
-        closeReveal.addEventListener('click', () => {
-            giftReveal.classList.remove('active');
-        });
-
-        // Save gift idea (Sender only)
-        saveGiftBtn.addEventListener('click', () => {
-            const title = giftTitleInput.value.trim();
-            const message = giftMessageInput.value.trim();
-            
-            if (!title || !message) {
-                alert("Please fill in both the gift title and description!");
-                return;
-            }
-            
-            // Save the gift
-            savedGift = {
-                title: title,
-                message: message
-            };
-            
-            // Mark as saved
-            giftSaved = true;
-            
-            // Show success message
-            giftSavedMessage.style.display = 'block';
-            
-            // Disable the save button to prevent further changes
-            saveGiftBtn.innerHTML = '<i class="fas fa-lock"></i> Gift Locked';
-            saveGiftBtn.disabled = true;
-            saveGiftBtn.style.backgroundColor = '#cccccc';
-            
-            // Disable form inputs
-            giftTitleInput.disabled = true;
-            giftMessageInput.disabled = true;
-            
-            // Also update the recipient view if they're viewing
-            updateGiftView();
-            
-            // Store in localStorage for persistence
-            localStorage.setItem('valentineGift', JSON.stringify(savedGift));
-            localStorage.setItem('giftSaved', 'true');
-        });
-
-        // Initialize with some sample images
+        // Initialize
         window.onload = function() {
-            // Start on homepage
-            navigateToPage('home');
-            
             // Add some sample images text
             photoDisplay.innerHTML = `
                 <p style="text-align: center; color: #666; font-style: italic; width: 100%;">
                     Upload your favorite photos together to make this page personal!
                 </p>
             `;
-            
-            // Check if gift was previously saved
-            const savedGiftData = localStorage.getItem('valentineGift');
-            const giftSavedFlag = localStorage.getItem('giftSaved');
-            
-            if (savedGiftData && giftSavedFlag === 'true') {
-                savedGift = JSON.parse(savedGiftData);
-                giftSaved = true;
-                
-                // Update recipient view
-                updateGiftView();
-            }
             
             // Add shake animation for password error
             const style = document.createElement('style');
